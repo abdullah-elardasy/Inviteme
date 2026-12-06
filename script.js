@@ -27,29 +27,40 @@ document.addEventListener('DOMContentLoaded', function() {
     // ========== MOBILE MENU TOGGLE ==========
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('navMenu');
+    const navOverlay = document.getElementById('navOverlay');
+    
+    function openNav() {
+        hamburger.classList.add('active');
+        navMenu.classList.add('active');
+        if (navOverlay) navOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeNav() {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        if (navOverlay) navOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
     
     if (hamburger && navMenu) {
         hamburger.addEventListener('click', function(e) {
             e.stopPropagation();
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
+            navMenu.classList.contains('active') ? closeNav() : openNav();
         });
+        
+        // Close on overlay click
+        if (navOverlay) navOverlay.addEventListener('click', closeNav);
         
         // Close menu when clicking on nav links
         const navLinks = document.querySelectorAll('.nav-link');
         navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
+            link.addEventListener('click', closeNav);
         });
         
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
+        // Close on ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeNav();
         });
     }
     
@@ -592,7 +603,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var d = document.createElement('button');
         d.className = 'ts-dot' + (i === 0 ? ' active' : '');
         d.setAttribute('aria-label', 'Testimoni ' + (i + 1));
-        d.addEventListener('click', function () { goTo(i); });
+        d.addEventListener('click', function () { goTo(i); startAuto(); });
         dotsWrap.appendChild(d);
     });
 
@@ -600,8 +611,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var current = 0;
     var autoTimer;
 
+    function cardsPerView() {
+        return window.innerWidth >= 768 ? 2 : 1;
+    }
+
     function goTo(idx) {
-        current = (idx + cards.length) % cards.length;
+        var total = cards.length;
+        current = ((idx % total) + total) % total;
         var cardW = cards[0].offsetWidth + 14; // width + gap
         slider.scrollTo({ left: current * cardW, behavior: 'smooth' });
         dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
@@ -609,7 +625,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function startAuto() {
         clearInterval(autoTimer);
-        autoTimer = setInterval(function () { goTo(current + 1); }, 4000);
+        autoTimer = setInterval(function () { goTo(current + cardsPerView()); }, 4000);
     }
 
     // Sync dot on manual scroll
@@ -617,7 +633,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var cardW = cards[0].offsetWidth + 14;
         var idx = Math.round(slider.scrollLeft / cardW);
         if (idx !== current) {
-            current = idx;
+            current = Math.min(idx, cards.length - 1);
             dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
         }
     });
@@ -627,7 +643,7 @@ document.addEventListener('DOMContentLoaded', function () {
     slider.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].screenX; }, { passive: true });
     slider.addEventListener('touchend', function (e) {
         var diff = tx - e.changedTouches[0].screenX;
-        if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+        if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + cardsPerView() : current - cardsPerView()); startAuto(); }
     });
 
     startAuto();
