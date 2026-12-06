@@ -284,7 +284,6 @@
 
                 <!-- Card A — Rp 129.000 -->
                 <div class="theme-card" data-theme="motion-aesthetic">
-                    <div class="tc-badge tc-badge--motion">Motion Premium</div>
                     <div class="tc-discount">-50%</div>
                     <div class="tc-slider" data-slider>
                         <div class="tc-slides">
@@ -299,6 +298,7 @@
                         </div>
                     </div>
                     <div class="tc-content">
+                        <span class="tc-label tc-label--motion">Motion Premium</span>
                         <h3>Motion Aesthetic</h3>
                         <p class="tc-desc">Smooth motion · Parallax scroll</p>
                         <div class="tc-price">
@@ -314,7 +314,6 @@
 
                 <!-- Card B — Rp 99.000 -->
                 <div class="theme-card" data-theme="exclusive-cultural">
-                    <div class="tc-badge tc-badge--popular">Paling Laku</div>
                     <div class="tc-discount">-50%</div>
                     <div class="tc-slider" data-slider>
                         <div class="tc-slides">
@@ -329,6 +328,7 @@
                         </div>
                     </div>
                     <div class="tc-content">
+                        <span class="tc-label tc-label--popular">⭐ Paling Laku</span>
                         <h3>Exclusive Cultural</h3>
                         <p class="tc-desc">Desain adat · Galeri 30 foto</p>
                         <div class="tc-price">
@@ -344,7 +344,6 @@
 
                 <!-- Card C — Rp 79.000 -->
                 <div class="theme-card" data-theme="art-floral">
-                    <div class="tc-badge tc-badge--art">Art & Floral</div>
                     <div class="tc-discount">-50%</div>
                     <div class="tc-slider" data-slider>
                         <div class="tc-slides">
@@ -359,6 +358,7 @@
                         </div>
                     </div>
                     <div class="tc-content">
+                        <span class="tc-label tc-label--art">Art & Floral</span>
                         <h3>Art Floral</h3>
                         <p class="tc-desc">Ilustrasi floral · Love story</p>
                         <div class="tc-price">
@@ -374,7 +374,6 @@
 
                 <!-- Card D — Rp 49.000 -->
                 <div class="theme-card" data-theme="minimalist">
-                    <div class="tc-badge">Minimalist</div>
                     <div class="tc-discount">-50%</div>
                     <div class="tc-slider" data-slider>
                         <div class="tc-slides">
@@ -389,6 +388,7 @@
                         </div>
                     </div>
                     <div class="tc-content">
+                        <span class="tc-label">Minimalist</span>
                         <h3>Minimalist Light</h3>
                         <p class="tc-desc">Typography elegan · Simpel</p>
                         <div class="tc-price">
@@ -416,7 +416,13 @@
             
             <div class="category-grid">
                 <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20Pernikahan" class="cat-item">
-                    <i class="fas fa-rings-wedding"></i>
+                    <svg class="cat-svg-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Two interlocked rings -->
+                        <circle cx="8.5" cy="13" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                        <circle cx="15.5" cy="13" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                        <!-- Heart above -->
+                        <path d="M12 7.5C12 7.5 10.5 5.5 9 5.5C7.5 5.5 6.5 6.5 6.5 7.8C6.5 9.5 12 12 12 12C12 12 17.5 9.5 17.5 7.8C17.5 6.5 16.5 5.5 15 5.5C13.5 5.5 12 7.5 12 7.5Z" fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round"/>
+                    </svg>
                     <span>Pernikahan</span>
                 </a>
                 <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20Khitanan" class="cat-item">
@@ -483,7 +489,7 @@
                     <h3>Undangan Live</h3>
                     <div class="portfolio-list">
                         <a href="./nasik-nabila/" class="portfolio-item" target="_blank">
-                            <i class="fas fa-rings-wedding"></i>
+                            <i class="fas fa-heart"></i>
                             <div>
                                 <h4>Pernikahan Ahmad Nasik & Nabila Husna</h4>
                                 <p>Tema Minimalist Elegant</p>
@@ -513,7 +519,7 @@
             <!-- Testimonials -->
             <div class="testimonials">
                 <h3 class="testimonials-title">Kata Mereka yang Sudah Percaya</h3>
-                <div class="testimonials-grid">
+                <div class="testimonials-slider" id="testimonialsSlider">
                     <div class="testimonial-card">
                         <div class="testimonial-stars">
                             <i class="fas fa-star"></i>
@@ -559,6 +565,7 @@
                         </div>
                     </div>
                 </div>
+                <div class="testimonials-dots" id="testimonialsDots"></div>
             </div>
         </div>
     </section>

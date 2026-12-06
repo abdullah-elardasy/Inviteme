@@ -576,3 +576,59 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+
+// ========== TESTIMONIALS HORIZONTAL SLIDER ==========
+document.addEventListener('DOMContentLoaded', function () {
+    var slider = document.getElementById('testimonialsSlider');
+    var dotsWrap = document.getElementById('testimonialsDots');
+    if (!slider || !dotsWrap) return;
+
+    var cards = slider.querySelectorAll('.testimonial-card');
+    if (!cards.length) return;
+
+    // Build dots
+    cards.forEach(function (_, i) {
+        var d = document.createElement('button');
+        d.className = 'ts-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'Testimoni ' + (i + 1));
+        d.addEventListener('click', function () { goTo(i); });
+        dotsWrap.appendChild(d);
+    });
+
+    var dots = dotsWrap.querySelectorAll('.ts-dot');
+    var current = 0;
+    var autoTimer;
+
+    function goTo(idx) {
+        current = (idx + cards.length) % cards.length;
+        var cardW = cards[0].offsetWidth + 14; // width + gap
+        slider.scrollTo({ left: current * cardW, behavior: 'smooth' });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+    }
+
+    function startAuto() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(function () { goTo(current + 1); }, 4000);
+    }
+
+    // Sync dot on manual scroll
+    slider.addEventListener('scroll', function () {
+        var cardW = cards[0].offsetWidth + 14;
+        var idx = Math.round(slider.scrollLeft / cardW);
+        if (idx !== current) {
+            current = idx;
+            dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+        }
+    });
+
+    // Touch swipe
+    var tx = 0;
+    slider.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].screenX; }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+        var diff = tx - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+    });
+
+    startAuto();
+});

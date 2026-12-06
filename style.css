@@ -195,6 +195,10 @@ p {
 
 /* Rotating Word Animation */
 #rotating-word {
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
     color: var(--primary-maroon);
     display: inline-block;
     position: relative;
@@ -392,56 +396,40 @@ p {
     opacity: 0.8;
 }
 
+/* Nav menu — ALWAYS the mobile slide-out drawer (never horizontal on desktop)
+   because the whole layout is 480px mobile-first */
 .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    height: 100vh;
+    background: var(--bg-card);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 6rem 2rem;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition-normal);
+    gap: 2rem;
     display: flex;
-    align-items: center;
-    gap: 2.5rem;
 }
 
-.nav-link {
-    font-weight: 500;
-    font-family: var(--font-body);
-    color: var(--text-primary);
-    position: relative;
-    padding: 0.5rem 0;
-    transition: var(--transition-normal);
+.nav-menu.active {
+    right: 0;
 }
 
-.nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary-maroon), var(--primary-cream));
-    transition: var(--transition-normal);
-}
-
-.nav-link:hover {
-    color: var(--primary-maroon);
-}
-
-.nav-link:hover::after {
-    width: 100%;
-}
-
+/* Desktop inline nav links — always hidden */
 .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    display: none !important;
 }
 
 .btn-nav-cta {
-    display: inline-flex;
+    display: none !important;
 }
 
-.nav-cta-mobile {
-    display: none;
-}
-
+/* Hamburger — always visible */
 .hamburger {
-    display: none;
+    display: flex;
     flex-direction: column;
     gap: 5px;
     cursor: pointer;
@@ -454,6 +442,41 @@ p {
     background: var(--primary-maroon);
     border-radius: 3px;
     transition: var(--transition-normal);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+.nav-link {
+    font-weight: 500;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    position: relative;
+    padding: 0.5rem 0;
+    transition: var(--transition-normal);
+}
+
+.nav-link:hover {
+    color: var(--primary-maroon);
+}
+
+.nav-cta-mobile {
+    display: block;
+    width: 100%;
+}
+
+.nav-cta-mobile .btn {
+    width: 100%;
+    justify-content: center;
 }
 
 /* ========== HERO SECTION ========== */
@@ -1432,54 +1455,7 @@ p {
         padding: var(--spacing-lg) 0;
     }
     
-    .nav-menu {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 80%;
-        height: 100vh;
-        background: var(--bg-card);
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 6rem 2rem;
-        box-shadow: var(--shadow-lg);
-        transition: var(--transition-normal);
-        gap: 2rem;
-    }
-    
-    .nav-menu.active {
-        right: 0;
-    }
-    
-    .nav-cta-mobile {
-        display: block;
-        width: 100%;
-    }
-    
-    .nav-cta-mobile .btn {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .btn-nav-cta {
-        display: none !important;
-    }
-    
-    .hamburger {
-        display: flex;
-    }
-    
-    .hamburger.active span:nth-child(1) {
-        transform: rotate(45deg) translate(8px, 8px);
-    }
-    
-    .hamburger.active span:nth-child(2) {
-        opacity: 0;
-    }
-    
-    .hamburger.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -7px);
-    }
+    /* Nav rules already set globally above — only add mobile-specific overrides here */
     
     .hero-cta {
         flex-direction: column;
@@ -2722,4 +2698,89 @@ h1, h2, h3, h4,
 .theme-card--hero .btn-order {
     padding: 0.625rem 1rem;
     font-size: 0.9rem;
+}
+
+
+/* ============================================================
+   BUG FIXES — font, header, badge, svg icon, testimonial slider
+   ============================================================ */
+
+/* Fix 3 — tc-label: clean text label above card title (replaces overlapping badge) */
+.tc-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--primary-maroon);
+    margin-bottom: 0.3rem;
+    opacity: 0.75;
+}
+
+.tc-label--motion  { color: #4A6FAF; }
+.tc-label--popular { color: var(--accent-rose); }
+.tc-label--art     { color: #8B4789; }
+
+/* Fix 4 — inline SVG icon for Pernikahan, same size as fa icons */
+.cat-svg-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    color: var(--primary-maroon);
+    display: block;
+    flex-shrink: 0;
+}
+
+.cat-item:hover .cat-svg-icon {
+    color: var(--text-white);
+}
+
+/* Fix 5 — Testimonials horizontal slider */
+.testimonials-grid {
+    display: none; /* hide old grid layout */
+}
+
+.testimonials-slider {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.5rem;
+}
+
+.testimonials-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.testimonials-slider .testimonial-card {
+    flex: 0 0 calc(100% - 2rem);
+    scroll-snap-align: start;
+    min-width: 0;
+}
+
+.testimonials-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.ts-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-cream);
+    border: 1px solid rgba(127,17,48,0.2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.ts-dot.active {
+    background: var(--primary-maroon);
+    width: 20px;
+    border-radius: 4px;
 }
