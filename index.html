@@ -72,7 +72,7 @@
                     </div>
                     
                     <h1 class="hero-title animate-slide-up">
-                        Undangan Digital <span class="gradient-text">Mewah & Elegan</span> untuk Pernikahan Impianmu
+                        Undangan Digital <span id="rotating-word">Elegan</span> untuk Acara Spesialmu
                     </h1>
                     
                     <p class="hero-subtitle animate-slide-up">
@@ -229,225 +229,219 @@
         </div>
     </section>
 
-    <!-- ========== CATALOG & PRICING SECTION ========== -->
+    <!-- ========== CATALOG CAROUSEL SECTION ========== -->
     <section class="catalog" id="katalog">
         <div class="container">
             <div class="section-header">
                 <span class="section-subtitle">Pilih Tema Favoritmu</span>
-                <h2 class="section-title">Katalog & Harga Spesial</h2>
+                <h2 class="section-title">Pilihan Tema</h2>
                 <p class="section-description">
-                    6 kategori tema dengan diskon hingga 50% - Limited time offer!
+                    Diskon hingga 50% - Limited time offer!
                 </p>
             </div>
             
-            <!-- Catalog Filter Tabs -->
-            <div class="catalog-filters">
-                <button class="filter-btn active" data-filter="all">Semua Tema</button>
-                <button class="filter-btn" data-filter="minimalist">Minimalist</button>
-                <button class="filter-btn" data-filter="art">Art & Exclusive</button>
-                <button class="filter-btn" data-filter="motion">Motion Premium</button>
+            <!-- Theme Carousel -->
+            <div class="theme-carousel-wrapper">
+                <button class="carousel-btn carousel-prev" id="carouselPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="theme-carousel" id="themeCarousel">
+                    <!-- Theme Card 1 -->
+                    <div class="theme-carousel-card">
+                        <div class="discount-badge">50%</div>
+                        <div class="theme-card-image">
+                            <img src="assets/minimalis-cover.jpg" alt="Minimalist Light">
+                        </div>
+                        <div class="theme-card-content">
+                            <h3>Minimalist Light</h3>
+                            <p class="theme-desc">Design simpel & elegan</p>
+                            <div class="theme-card-price">
+                                <span class="price-new">Rp 49.000</span>
+                                <span class="price-old">Rp 99.000</span>
+                            </div>
+                            <div class="theme-card-actions">
+                                <a href="./minimalist-light/" class="btn-preview" target="_blank">Preview</a>
+                                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20tema%20Minimalist%20Light%20(Rp49k)" class="btn-order" target="_blank">Pesan</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Card 2 -->
+                    <div class="theme-carousel-card">
+                        <div class="discount-badge">50%</div>
+                        <div class="theme-card-image">
+                            <img src="assets/minimalis-cover.jpg" alt="Minimalist Dark">
+                        </div>
+                        <div class="theme-card-content">
+                            <h3>Minimalist Dark</h3>
+                            <p class="theme-desc">Dark theme premium</p>
+                            <div class="theme-card-price">
+                                <span class="price-new">Rp 69.000</span>
+                                <span class="price-old">Rp 139.000</span>
+                            </div>
+                            <div class="theme-card-actions">
+                                <a href="./minimalist-light/" class="btn-preview" target="_blank">Preview</a>
+                                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20tema%20Minimalist%20Dark%20(Rp69k)" class="btn-order" target="_blank">Pesan</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Card 3 -->
+                    <div class="theme-carousel-card">
+                        <div class="discount-badge">50%</div>
+                        <div class="theme-card-image">
+                            <img src="assets/minimalis-cover.jpg" alt="Art Floral">
+                        </div>
+                        <div class="theme-card-content">
+                            <h3>Art Floral</h3>
+                            <p class="theme-desc">Ilustrasi floral custom</p>
+                            <div class="theme-card-price">
+                                <span class="price-new">Rp 89.000</span>
+                                <span class="price-old">Rp 179.000</span>
+                            </div>
+                            <div class="theme-card-actions">
+                                <a href="./minimalist-light/" class="btn-preview" target="_blank">Preview</a>
+                                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20tema%20Art%20Floral%20(Rp89k)" class="btn-order" target="_blank">Pesan</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Card 4 -->
+                    <div class="theme-carousel-card">
+                        <div class="discount-badge">50%</div>
+                        <div class="theme-card-image">
+                            <img src="assets/minimalis-cover.jpg" alt="Exclusive Cultural">
+                        </div>
+                        <div class="theme-card-content">
+                            <h3>Exclusive Cultural</h3>
+                            <p class="theme-desc">Desain adat tradisional</p>
+                            <div class="theme-card-price">
+                                <span class="price-new">Rp 115.000</span>
+                                <span class="price-old">Rp 230.000</span>
+                            </div>
+                            <div class="theme-card-actions">
+                                <a href="./minimalist-light/" class="btn-preview" target="_blank">Preview</a>
+                                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20tema%20Exclusive%20Cultural%20(Rp115k)" class="btn-order" target="_blank">Pesan</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Card 5 -->
+                    <div class="theme-carousel-card">
+                        <div class="discount-badge">50%</div>
+                        <div class="theme-card-image">
+                            <img src="assets/minimalis-cover.jpg" alt="Motion Aesthetic">
+                        </div>
+                        <div class="theme-card-content">
+                            <h3>Motion Aesthetic</h3>
+                            <p class="theme-desc">Smooth motion animation</p>
+                            <div class="theme-card-price">
+                                <span class="price-new">Rp 149.000</span>
+                                <span class="price-old">Rp 299.000</span>
+                            </div>
+                            <div class="theme-card-actions">
+                                <a href="./minimalist-light/" class="btn-preview" target="_blank">Preview</a>
+                                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20tema%20Motion%20Aesthetic%20(Rp149k)" class="btn-order" target="_blank">Pesan</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Card 6 -->
+                    <div class="theme-carousel-card">
+                        <div class="discount-badge">50%</div>
+                        <div class="theme-card-image">
+                            <img src="assets/minimalis-cover.jpg" alt="Motion Luxury VIP">
+                        </div>
+                        <div class="theme-card-content">
+                            <h3>Motion Luxury VIP</h3>
+                            <p class="theme-desc">Full motion 3D effects</p>
+                            <div class="theme-card-price">
+                                <span class="price-new">Rp 199.000</span>
+                                <span class="price-old">Rp 399.000</span>
+                            </div>
+                            <div class="theme-card-actions">
+                                <a href="./minimalist-light/" class="btn-preview" target="_blank">Preview</a>
+                                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20tema%20Motion%20Luxury%20VIP%20(Rp199k)" class="btn-order" target="_blank">Pesan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn carousel-next" id="carouselNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
             
-            <div class="catalog-grid">
-                
-                <!-- MINIMALIST CATEGORY -->
-                <div class="catalog-card" data-category="minimalist">
-                    <div class="catalog-badge">Minimalist</div>
-                    <div class="discount-badge">50% OFF</div>
-                    <div class="catalog-image">
-                        <img src="assets/minimalis-cover.jpg" alt="Minimalist Light" class="catalog-cover-img">
-                    </div>
-                    <div class="catalog-content">
-                        <h3>Minimalist Light</h3>
-                        <div class="catalog-price">
-                            <span class="price-original">Rp 99.000</span>
-                            <span class="price-promo">Rp 49.000</span>
-                        </div>
-                        <ul class="catalog-features">
-                            <li><i class="fas fa-check"></i> Desain Typography Elegan</li>
-                            <li><i class="fas fa-check"></i> Max 1 Foto Utama</li>
-                            <li><i class="fas fa-check"></i> RSVP & Buku Tamu</li>
-                            <li><i class="fas fa-check"></i> Countdown Timer</li>
-                            <li><i class="fas fa-check"></i> Google Maps</li>
-                        </ul>
-                        <div class="catalog-actions">
-                            <a href="#" class="btn btn-outline-small">
-                                <i class="fas fa-eye"></i> Preview
-                            </a>
-                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Minimalist%20Light%20(Rp49k)" class="btn btn-primary-small">
-                                <i class="fas fa-shopping-cart"></i> Pesan
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="catalog-card" data-category="minimalist">
-                    <div class="catalog-badge">Minimalist</div>
-                    <div class="discount-badge">50% OFF</div>
-                    <div class="catalog-image">
-                        <img src="assets/minimalis-cover.jpg" alt="Minimalist Dark" class="catalog-cover-img">
-                    </div>
-                    <div class="catalog-content">
-                        <h3>Minimalist Dark</h3>
-                        <div class="catalog-price">
-                            <span class="price-original">Rp 139.000</span>
-                            <span class="price-promo">Rp 69.000</span>
-                        </div>
-                        <ul class="catalog-features">
-                            <li><i class="fas fa-check"></i> Dark Theme Premium</li>
-                            <li><i class="fas fa-check"></i> Max 3 Foto</li>
-                            <li><i class="fas fa-check"></i> RSVP WhatsApp Auto</li>
-                            <li><i class="fas fa-check"></i> Amplop Digital</li>
-                            <li><i class="fas fa-check"></i> Musik Background</li>
-                        </ul>
-                        <div class="catalog-actions">
-                            <a href="#" class="btn btn-outline-small">
-                                <i class="fas fa-eye"></i> Preview
-                            </a>
-                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Minimalist%20Dark%20(Rp69k)" class="btn btn-primary-small">
-                                <i class="fas fa-shopping-cart"></i> Pesan
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- ART & EXCLUSIVE CATEGORY -->
-                <div class="catalog-card" data-category="art">
-                    <div class="catalog-badge badge-art">Art & Exclusive</div>
-                    <div class="discount-badge">50% OFF</div>
-                    <div class="catalog-image">
-                        <img src="assets/minimalis-cover.jpg" alt="Art Floral" class="catalog-cover-img">
-                    </div>
-                    <div class="catalog-content">
-                        <h3>Art Floral / Rustic</h3>
-                        <div class="catalog-price">
-                            <span class="price-original">Rp 179.000</span>
-                            <span class="price-promo">Rp 89.000</span>
-                        </div>
-                        <ul class="catalog-features">
-                            <li><i class="fas fa-check"></i> Ilustrasi Floral Custom</li>
-                            <li><i class="fas fa-check"></i> Galeri 16-20 Foto</li>
-                            <li><i class="fas fa-check"></i> Love Story Timeline</li>
-                            <li><i class="fas fa-check"></i> QRIS Payment</li>
-                            <li><i class="fas fa-check"></i> Custom Nama Tamu</li>
-                        </ul>
-                        <div class="catalog-actions">
-                            <a href="#" class="btn btn-outline-small">
-                                <i class="fas fa-eye"></i> Preview
-                            </a>
-                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Art%20Floral%20(Rp89k)" class="btn btn-primary-small">
-                                <i class="fas fa-shopping-cart"></i> Pesan
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="catalog-card popular" data-category="art">
-                    <div class="catalog-badge badge-art">Art & Exclusive</div>
-                    <div class="discount-badge">50% OFF</div>
-                    <div class="popular-badge">Paling Laku</div>
-                    <div class="catalog-image">
-                        <img src="assets/minimalis-cover.jpg" alt="Exclusive Cultural" class="catalog-cover-img">
-                    </div>
-                    <div class="catalog-content">
-                        <h3>Exclusive Cultural / Adat</h3>
-                        <div class="catalog-price">
-                            <span class="price-original">Rp 230.000</span>
-                            <span class="price-promo">Rp 115.000</span>
-                        </div>
-                        <ul class="catalog-features">
-                            <li><i class="fas fa-check"></i> Desain Adat/Tradisional</li>
-                            <li><i class="fas fa-check"></i> Galeri hingga 30 Foto</li>
-                            <li><i class="fas fa-check"></i> Embed Video YouTube</li>
-                            <li><i class="fas fa-check"></i> Rundown Acara Detail</li>
-                            <li><i class="fas fa-check"></i> Multi Amplop Digital</li>
-                        </ul>
-                        <div class="catalog-actions">
-                            <a href="#" class="btn btn-outline-small">
-                                <i class="fas fa-eye"></i> Preview
-                            </a>
-                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Exclusive%20Cultural%20(Rp115k)" class="btn btn-primary-small">
-                                <i class="fas fa-shopping-cart"></i> Pesan
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- MOTION PREMIUM CATEGORY -->
-                <div class="catalog-card" data-category="motion">
-                    <div class="catalog-badge badge-motion">Motion Premium</div>
-                    <div class="discount-badge">50% OFF</div>
-                    <div class="catalog-image">
-                        <img src="assets/minimalis-cover.jpg" alt="Motion Aesthetic" class="catalog-cover-img">
-                    </div>
-                    <div class="catalog-content">
-                        <h3>Motion Aesthetic</h3>
-                        <div class="catalog-price">
-                            <span class="price-original">Rp 299.000</span>
-                            <span class="price-promo">Rp 149.000</span>
-                        </div>
-                        <ul class="catalog-features">
-                            <li><i class="fas fa-check"></i> Smooth Motion Animation</li>
-                            <li><i class="fas fa-check"></i> Parallax Scroll Effect</li>
-                            <li><i class="fas fa-check"></i> Video Opening Banner</li>
-                            <li><i class="fas fa-check"></i> Interactive Elements</li>
-                            <li><i class="fas fa-check"></i> Premium Support 24/7</li>
-                        </ul>
-                        <div class="catalog-actions">
-                            <a href="#" class="btn btn-outline-small">
-                                <i class="fas fa-eye"></i> Preview
-                            </a>
-                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Motion%20Aesthetic%20(Rp149k)" class="btn btn-primary-small">
-                                <i class="fas fa-shopping-cart"></i> Pesan
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="catalog-card premium" data-category="motion">
-                    <div class="catalog-badge badge-motion">Motion Premium</div>
-                    <div class="discount-badge">50% OFF</div>
-                    <div class="vip-badge">VIP Luxury</div>
-                    <div class="catalog-image">
-                        <img src="assets/minimalis-cover.jpg" alt="Motion Luxury VIP" class="catalog-cover-img">
-                    </div>
-                    <div class="catalog-content">
-                        <h3>Motion Luxury VIP</h3>
-                        <div class="catalog-price">
-                            <span class="price-original">Rp 399.000</span>
-                            <span class="price-promo">Rp 199.000</span>
-                        </div>
-                        <ul class="catalog-features">
-                            <li><i class="fas fa-check"></i> Full Motion 3D Effects</li>
-                            <li><i class="fas fa-check"></i> Cinematic Video Hero</li>
-                            <li><i class="fas fa-check"></i> Custom Domain Ready</li>
-                            <li><i class="fas fa-check"></i> Unlimited Revisi</li>
-                            <li><i class="fas fa-check"></i> Lifetime Support</li>
-                        </ul>
-                        <div class="catalog-actions">
-                            <a href="#" class="btn btn-outline-small">
-                                <i class="fas fa-eye"></i> Preview
-                            </a>
-                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Motion%20Luxury%20VIP%20(Rp199k)" class="btn btn-primary-small">
-                                <i class="fas fa-shopping-cart"></i> Pesan
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
+            <!-- Carousel Dots -->
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+    
+    <!-- ========== EVENT CATEGORIES SECTION ========== -->
+    <section class="event-categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Berbagai Kebutuhan</span>
+                <h2 class="section-title">Melayani Berbagai Jenis Acara</h2>
+                <p class="section-description">
+                    Undangan digital untuk semua momen spesialmu
+                </p>
+            </div>
+            
+            <div class="category-chips">
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Pernikahan" class="category-chip">
+                    <i class="fas fa-rings-wedding"></i>
+                    <span>Pernikahan</span>
+                </a>
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Khitanan" class="category-chip">
+                    <i class="fas fa-scissors"></i>
+                    <span>Khitanan</span>
+                </a>
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Wisuda" class="category-chip">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Wisuda & Graduation</span>
+                </a>
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Ulang%20Tahun" class="category-chip">
+                    <i class="fas fa-cake-candles"></i>
+                    <span>Ulang Tahun & Kids</span>
+                </a>
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Aqiqah" class="category-chip">
+                    <i class="fas fa-baby"></i>
+                    <span>Aqiqah & Tasmiyah</span>
+                </a>
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Syukuran" class="category-chip">
+                    <i class="fas fa-hands-praying"></i>
+                    <span>Syukuran</span>
+                </a>
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Event" class="category-chip">
+                    <i class="fas fa-calendar-days"></i>
+                    <span>Event & Seminar</span>
+                </a>
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20untuk%20Party" class="category-chip">
+                    <i class="fas fa-champagne-glasses"></i>
+                    <span>Party & Dinner</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- ========== PORTFOLIO / SOCIAL PROOF ========== -->
+    <!-- ========== PORTFOLIO SECTION ========== -->
     <section class="portfolio" id="portofolio">
         <div class="container">
             <div class="section-header">
                 <span class="section-subtitle">Real Project Showcase</span>
-                <h2 class="section-title">Karya Nyata dari Klien Kami</h2>
+                <h2 class="section-title">Undangan Lainnya</h2>
                 <p class="section-description">
-                    Lihat langsung hasil undangan digital yang sudah kami buat untuk klien tercinta
+                    Lihat langsung hasil undangan digital yang sudah kami buat
                 </p>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn-portfolio-modal btn-secondary" id="portfolioModalBtn">
+                    <i class="fas fa-external-link-alt"></i>
+                    Lihat Undangan Lainnya
+                </button>
             </div>
             
             <div class="portfolio-showcase">
@@ -484,6 +478,43 @@
                         <a href="./nasik-nabila/" class="btn btn-primary" target="_blank">
                             <i class="fas fa-external-link-alt"></i>
                             Lihat Undangan Live
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Portfolio Modal -->
+            <div class="portfolio-modal" id="portfolioModal">
+                <div class="modal-overlay" id="modalOverlay"></div>
+                <div class="modal-content">
+                    <button class="modal-close" id="modalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <h3>Undangan Live</h3>
+                    <div class="portfolio-list">
+                        <a href="./nasik-nabila/" class="portfolio-item" target="_blank">
+                            <i class="fas fa-rings-wedding"></i>
+                            <div>
+                                <h4>Pernikahan Ahmad Nasik & Nabila Husna</h4>
+                                <p>Tema Minimalist Elegant</p>
+                            </div>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="./diklat-ukm/" class="portfolio-item" target="_blank">
+                            <i class="fas fa-calendar-days"></i>
+                            <div>
+                                <h4>Diklat UKM Kajian Islam</h4>
+                                <p>Event & Seminar</p>
+                            </div>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="./minimalist-light/" class="portfolio-item" target="_blank">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <h4>Minimalist Light</h4>
+                                <p>Wedding Template</p>
+                            </div>
+                            <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>

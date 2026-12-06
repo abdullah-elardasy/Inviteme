@@ -6,6 +6,24 @@
 // ========== WAIT FOR DOM TO LOAD ==========
 document.addEventListener('DOMContentLoaded', function() {
     
+    // ========== ROTATING WORD ANIMATION ==========
+    const rotatingWord = document.getElementById('rotating-word');
+    if (rotatingWord) {
+        const words = ['Elegan', 'Eksklusif', 'Berkesan'];
+        let currentIndex = 0;
+        
+        function rotateWord() {
+            currentIndex = (currentIndex + 1) % words.length;
+            rotatingWord.style.animation = 'none';
+            setTimeout(() => {
+                rotatingWord.textContent = words[currentIndex];
+                rotatingWord.style.animation = 'fadeSlide 1.2s ease-in-out';
+            }, 10);
+        }
+        
+        setInterval(rotateWord, 1200);
+    }
+    
     // ========== MOBILE MENU TOGGLE ==========
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('navMenu');
@@ -489,3 +507,142 @@ if (backToTopBtn) {
         });
     });
 }
+
+
+// ========== THEME CAROUSEL ==========
+document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.getElementById('themeCarousel');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const dotsContainer = document.getElementById('carouselDots');
+    
+    if (carousel && prevBtn && nextBtn && dotsContainer) {
+        const cards = carousel.querySelectorAll('.theme-carousel-card');
+        const cardWidth = 280 + 24; // card width + gap
+        let currentIndex = 0;
+        
+        // Create dots
+        cards.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('carousel-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => scrollToCard(index));
+            dotsContainer.appendChild(dot);
+        });
+        
+        const dots = dotsContainer.querySelectorAll('.carousel-dot');
+        
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+        
+        function updateCenterCard() {
+            cards.forEach((card, index) => {
+                card.classList.toggle('center', index === currentIndex);
+            });
+        }
+        
+        function scrollToCard(index) {
+            currentIndex = Math.max(0, Math.min(index, cards.length - 1));
+            carousel.scrollTo({
+                left: currentIndex * cardWidth,
+                behavior: 'smooth'
+            });
+            updateDots();
+            updateCenterCard();
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                scrollToCard(currentIndex - 1);
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < cards.length - 1) {
+                scrollToCard(currentIndex + 1);
+            }
+        });
+        
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        carousel.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            if (touchStartX - touchEndX > 50) {
+                // Swipe left
+                if (currentIndex < cards.length - 1) {
+                    scrollToCard(currentIndex + 1);
+                }
+            }
+            if (touchEndX - touchStartX > 50) {
+                // Swipe right
+                if (currentIndex > 0) {
+                    scrollToCard(currentIndex - 1);
+                }
+            }
+        }
+        
+        // Initialize center card
+        updateCenterCard();
+        
+        // Update on scroll (for direct scroll interaction)
+        let scrollTimeout;
+        carousel.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                const scrollLeft = carousel.scrollLeft;
+                const newIndex = Math.round(scrollLeft / cardWidth);
+                if (newIndex !== currentIndex) {
+                    currentIndex = newIndex;
+                    updateDots();
+                    updateCenterCard();
+                }
+            }, 100);
+        });
+    }
+});
+
+// ========== PORTFOLIO MODAL ==========
+document.addEventListener('DOMContentLoaded', function() {
+    const modalBtn = document.getElementById('portfolioModalBtn');
+    const modal = document.getElementById('portfolioModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalOverlay = document.getElementById('modalOverlay');
+    
+    if (modalBtn && modal && modalClose && modalOverlay) {
+        // Open modal
+        modalBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // Close modal
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', closeModal);
+        
+        // Close on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    }
+});
