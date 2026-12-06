@@ -648,3 +648,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
     startAuto();
 });
+
+
+// ========== SCROLL-REVEAL: cat-item & step-card-maroon ==========
+document.addEventListener('DOMContentLoaded', function () {
+    var revealTargets = document.querySelectorAll('.cat-item, .step-card-maroon');
+    if (!revealTargets.length) return;
+
+    var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target); // fire once
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealTargets.forEach(function (el) {
+        revealObserver.observe(el);
+    });
+});

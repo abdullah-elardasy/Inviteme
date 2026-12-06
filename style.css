@@ -407,13 +407,8 @@ p {
 }
 
 /* ---- Desktop nav links (hidden on mobile) ---- */
+/* Mobile: drawer always rendered but pushed off-screen via transform */
 .nav-menu {
-    display: none; /* mobile: hidden by default, shown via drawer */
-}
-
-/* When active (drawer open) on mobile */
-.nav-menu.active {
-    display: flex;
     position: fixed;
     top: 0;
     right: 0;
@@ -428,15 +423,50 @@ p {
     z-index: 999;
     gap: 1.5rem;
     overflow-y: auto;
+    display: flex;
+    /* Closed state */
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.3s ease,
+                visibility 0.35s;
 }
 
-/* Desktop: show as inline horizontal list */
+/* Open state */
+.nav-menu.active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Stagger fade-in for each nav item when drawer opens */
+.nav-menu li {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-menu.active li:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.08s; }
+.nav-menu.active li:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.14s; }
+.nav-menu.active li:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.20s; }
+.nav-menu.active li:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.26s; }
+.nav-menu.active li:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.32s; }
+
+/* Desktop: flat horizontal list, completely override mobile drawer */
 @media (min-width: 768px) {
     .nav-menu {
         display: flex !important;
-        position: static;
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
         width: auto;
         height: auto;
+        max-width: none;
         background: transparent;
         flex-direction: row;
         align-items: center;
@@ -444,10 +474,21 @@ p {
         box-shadow: none;
         gap: 2rem;
         overflow: visible;
+        transition: none;
+    }
+    /* Reset stagger on desktop */
+    .nav-menu li {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
     /* Hide the mobile WA button inside the drawer on desktop */
     .nav-menu .nav-cta-mobile {
         display: none;
+    }
+    /* Hide overlay on desktop */
+    .nav-overlay {
+        display: none !important;
     }
 }
 
@@ -606,6 +647,17 @@ p {
 
 .hero-text {
     max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* center badge + title block */
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .hero-text {
+        align-items: flex-start;
+        text-align: left;
+    }
 }
 
 .hero-badge {
@@ -620,6 +672,8 @@ p {
     font-weight: 600;
     font-family: var(--font-body);
     margin-bottom: 1rem;
+    margin-left: auto;
+    margin-right: auto;
     box-shadow: var(--shadow-md);
 }
 
@@ -645,50 +699,54 @@ p {
 }
 
 .hero-stats {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1.25rem 1.5rem;
+    text-align: center;
+    padding: 1rem;
     background: var(--bg-card);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
+    width: 100%;
 }
 
 .stat-item {
     text-align: center;
+    padding: 0.25rem 0;
 }
 
 .stat-item h3 {
-    font-size: 2.5rem;
+    font-size: 1.2rem;
     color: var(--primary-maroon);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.15rem;
     font-family: var(--font-heading);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.1rem;
+    line-height: 1;
 }
 
 .stat-item h3 span {
-    font-size: 1.5rem;
+    font-size: 0.95rem;
 }
 
 .stat-unit {
-    font-size: 1rem !important;
+    font-size: 0.85rem !important;
     font-weight: 400;
     color: var(--text-secondary);
 }
 
 .stat-item p {
-    font-size: 0.9rem;
+    font-size: 0.68rem;
     color: var(--text-muted);
     margin: 0;
+    line-height: 1.3;
 }
 
 .stat-divider {
-    width: 2px;
-    height: 50px;
-    background: linear-gradient(to bottom, transparent, var(--primary-cream), transparent);
+    display: none; /* replaced by grid gap */
 }
 
 /* Hero Visual - Cover Image */
@@ -1525,12 +1583,16 @@ p {
     }
     
     .hero-stats {
-        flex-wrap: wrap;
-        gap: 1.5rem;
+        gap: 4px;
+        padding: 0.75rem 0.5rem;
     }
-    
-    .stat-divider {
-        display: none;
+
+    .stat-item h3 {
+        font-size: 1.1rem;
+    }
+
+    .stat-item p {
+        font-size: 0.62rem;
     }
     
     .feature-card {
@@ -1553,10 +1615,6 @@ p {
     .hero-badge {
         font-size: 0.8rem;
         padding: 0.5rem 1.25rem;
-    }
-    
-    .stat-item h3 {
-        font-size: 2rem;
     }
     
     .preview-card {
@@ -2834,4 +2892,66 @@ h1, h2, h3, h4,
     background: var(--primary-maroon);
     width: 20px;
     border-radius: 4px;
+}
+
+
+/* ============================================================
+   FIX: Section animations — cat-item & step-card-maroon
+   ============================================================ */
+
+/* Shared ambient float + gold border glow (matches featureFloat) */
+@keyframes sectionCardFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-cream);
+    }
+    50% {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(127, 17, 48, 0.18);
+        border-color: rgba(255, 211, 141, 0.75);
+    }
+}
+
+/* Scroll-reveal base state */
+.cat-item,
+.step-card-maroon {
+    opacity: 0;
+    transform: translateY(28px);
+    /* animation added after visible via JS */
+}
+
+.cat-item.is-visible,
+.step-card-maroon.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    animation: sectionCardFloat 3s ease-in-out infinite;
+}
+
+/* Stagger delays for 8 cat-items */
+.category-grid .cat-item:nth-child(1) { transition-delay: 0s;    animation-delay: 0s; }
+.category-grid .cat-item:nth-child(2) { transition-delay: 0.07s; animation-delay: 0.3s; }
+.category-grid .cat-item:nth-child(3) { transition-delay: 0.14s; animation-delay: 0.6s; }
+.category-grid .cat-item:nth-child(4) { transition-delay: 0.21s; animation-delay: 0.9s; }
+.category-grid .cat-item:nth-child(5) { transition-delay: 0.28s; animation-delay: 1.2s; }
+.category-grid .cat-item:nth-child(6) { transition-delay: 0.35s; animation-delay: 1.5s; }
+.category-grid .cat-item:nth-child(7) { transition-delay: 0.42s; animation-delay: 1.8s; }
+.category-grid .cat-item:nth-child(8) { transition-delay: 0.49s; animation-delay: 2.1s; }
+
+/* Stagger delays for 4 step cards */
+.steps-grid-feature-style .step-card-maroon:nth-child(1) { transition-delay: 0s;    animation-delay: 0s; }
+.steps-grid-feature-style .step-card-maroon:nth-child(2) { transition-delay: 0.1s;  animation-delay: 0.3s; }
+.steps-grid-feature-style .step-card-maroon:nth-child(3) { transition-delay: 0.2s;  animation-delay: 0.6s; }
+.steps-grid-feature-style .step-card-maroon:nth-child(4) { transition-delay: 0.3s;  animation-delay: 0.9s; }
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .cat-item,
+    .step-card-maroon {
+        opacity: 1;
+        transform: none;
+        animation: none !important;
+        transition: none !important;
+    }
 }
