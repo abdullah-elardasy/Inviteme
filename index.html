@@ -3,351 +3,757 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Inviteme - Jasa Pembuatan Undangan Website Digital. Solusi Terbaik Sebar Undangan Lebih Praktis. Cukup Kirim Link, Tanpa Perlu Keliling!">
-    <meta name="keywords" content="undangan digital, undangan website, undangan online, wedding invitation, undangan pernikahan">
-    <title>Inviteme - Undangan Digital Website</title>
+    <meta name="description" content="Inviteme - Undangan Digital Elegan, Modern & Interaktif. Desain Premium, RSVP WhatsApp, Amplop Digital, Countdown Timer. Proses cepat 24 jam!">
+    <meta name="keywords" content="undangan digital, wedding invitation, undangan pernikahan online, undangan digital murah">
+    <title>Inviteme - Undangan Digital Elegan & Modern untuk Pernikahan Impianmu</title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="./assets/icons-logos/logo-inviteme.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/icons-logos/logo-inviteme.svg">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Styles -->
+    <!-- Custom Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     
-    <!-- Desktop Backdrop -->
-    <div class="backdrop"></div>
-    
-    <!-- Main Container -->
-    <div class="main-container">
-        
-        <!-- Header -->
-        <header class="header">
-            <div class="header-content">
-                <a href="#" class="logo-wrapper">
-                    <img src="./assets/icons-logos/logo-inviteme.svg" alt="Inviteme Logo" class="logo-img">
-                    <span class="logo-text">Inviteme</span>
-                </a>
-                <div class="header-actions">
-                    <a href="https://wa.me/6285136040583" class="btn-whatsapp" target="_blank" rel="noopener" title="Chat WhatsApp">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/>
-                        </svg>
+    <!-- ========== HEADER & NAVBAR ========== -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <a href="#home" class="nav-brand">
+                <img src="assets/icons-logos/logo-inviteme.png" alt="Inviteme Logo" class="brand-logo">
+                <div class="brand-text">
+                    <div class="brand-name">Inviteme</div>
+                    <div class="brand-subtitle">UNDANGAN DIGITAL</div>
+                </div>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#fitur" class="nav-link">Fitur</a></li>
+                <li><a href="#katalog" class="nav-link">Katalog</a></li>
+                <li><a href="#cara-pesan" class="nav-link">Cara Pesan</a></li>
+                <li><a href="#portofolio" class="nav-link">Portofolio</a></li>
+                <li class="nav-cta-mobile">
+                    <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20digital%20Inviteme" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i>
+                        Pesan Sekarang
                     </a>
-                    <button class="btn-menu" id="menuToggle">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </button>
+                </li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20digital%20Inviteme" class="btn btn-primary btn-nav-cta">
+                    <i class="fab fa-whatsapp"></i>
+                    Pesan Sekarang
+                </a>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge animate-slide-up">
+                        <i class="fas fa-sparkles"></i>
+                        <span>Promo Spesial - Diskon hingga 50%</span>
+                    </div>
+                    
+                    <h1 class="hero-title animate-slide-up">
+                        Undangan Digital <span class="gradient-text">Mewah & Elegan</span> untuk Pernikahan Impianmu
+                    </h1>
+                    
+                    <p class="hero-subtitle animate-slide-up">
+                        Ciptakan momen tak terlupakan dengan desain eksklusif, fitur interaktif lengkap, dan pengalaman undangan digital yang memukau. Proses cepat 24 jam!
+                    </p>
+                    
+                    <div class="hero-cta animate-slide-up">
+                        <a href="#katalog" class="btn btn-primary btn-large pulse-effect">
+                            <i class="fas fa-book-open"></i>
+                            Lihat Katalog
+                        </a>
+                        <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20pesan%20undangan%20digital%20Inviteme" class="btn btn-secondary btn-large">
+                            <i class="fab fa-whatsapp"></i>
+                            Pesan Sekarang
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats animate-slide-up">
+                        <div class="stat-item">
+                            <h3>500<span>+</span></h3>
+                            <p>Klien Bahagia</p>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3>24<span class="stat-unit">Jam</span></h3>
+                            <p>Proses Cepat</p>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3>4.9<span>/5</span></h3>
+                            <p>Rating Testimoni</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual animate-fade-in">
+                    <img src="assets/cover.png" alt="Inviteme Cover" class="hero-cover-image">
                 </div>
             </div>
-        </header>
-        
-        <!-- Mobile Menu -->
-        <nav class="mobile-menu" id="mobileMenu">
-            <a href="#fitur" class="menu-link">Fitur</a>
-            <a href="#tema" class="menu-link">Tema</a>
-            <a href="https://wa.me/6285136040583" class="menu-link" target="_blank">Kontak</a>
-            <a href="https://www.instagram.com/abdullah_elardasy" class="menu-link" target="_blank">Instagram</a>
-        </nav>
-        
-        <!-- Hero Section -->
-        <section class="hero">
-            <p class="hero-subtitle">Jasa Pembuatan Undangan Website</p>
-            <h1 class="hero-title">Hey, Calon Pengantin!<br>Selamat Datang.</h1>
-            
-            <div class="hero-image-wrapper">
-                <img src="./assets/cover.png" alt="Inviteme Cover" class="hero-image">
+        </div>
+    </section>
+
+    <!-- ========== FEATURES / USP SECTION (9 CARDS) ========== -->
+    <section class="features" id="fitur">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle animate-fade-in">Fitur Unggulan</span>
+                <h2 class="section-title animate-fade-in">9 Fitur Lengkap dalam Satu Undangan</h2>
+                <p class="section-description animate-fade-in">
+                    Semua yang kamu butuhkan untuk undangan digital sempurna
+                </p>
             </div>
-            
-            <p class="hero-label">Undangan Digital Website</p>
-            <h2 class="hero-headline">Solusi Terbaik Sebar Undangan Lebih Praktis</h2>
-            <p class="hero-description">Cukup Kirim Link, Tanpa Perlu Keliling</p>
-            
-            <a href="#tema" class="btn-primary btn-full">Lihat Tema</a>
-        </section>
-        
-        <!-- Features Section -->
-        <section class="features" id="fitur">
-            <h2 class="section-title">Fitur Undangan</h2>
             
             <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                <!-- Feature 1 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-share-nodes"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Unlimited Share</h3>
+                    <h3>Unlimited Share</h3>
+                    <p>Bagikan undangan tanpa batas ke semua tamu via link atau WhatsApp</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M9 7H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M9 11H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M9 15H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
+                <!-- Feature 2 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Buku Tamu</h3>
+                    <h3>Buku Tamu Digital</h3>
+                    <p>Guest book interaktif dengan ucapan & doa dari tamu undangan</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                <!-- Feature 3 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tag"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Custom Tamu</h3>
+                    <h3>Custom Nama Tamu</h3>
+                    <p>Personalisasi link unik dengan nama setiap tamu undangan</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                            <path d="M2 10h20" stroke="currentColor" stroke-width="2"/>
-                        </svg>
+                <!-- Feature 4 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Amplop Digital</h3>
+                    <h3>Amplop Digital & QRIS</h3>
+                    <p>Copy nomor rekening instant & scan QRIS untuk digital gift</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                            <path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
+                <!-- Feature 5 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-photo-film"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Live Streaming</h3>
+                    <h3>Galeri Foto & Video</h3>
+                    <p>Smooth slider dengan lightbox dan embed video YouTube</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
-                            <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                <!-- Feature 6 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Galeri Foto</h3>
+                    <h3>Love Story</h3>
+                    <p>Timeline perjalanan cinta yang romantis dan mengharukan</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                <!-- Feature 7 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Love Story</h3>
+                    <h3>Musik Autoplay</h3>
+                    <p>Background music romantis dengan kontrol play/pause</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
-                        </svg>
+                <!-- Feature 8 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-location-dot"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Musik Autoplay</h3>
+                    <h3>Navigasi Google Maps</h3>
+                    <p>Pin lokasi presisi dengan navigasi langsung ke venue acara</p>
                 </div>
                 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 5v14m7-7H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
+                <!-- Feature 9 -->
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
                     </div>
-                    <h3 class="feature-title">Scroll Otomatis</h3>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <polygon points="23 7 16 12 23 17 23 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="1" y="5" width="15" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Video Prewed</h3>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 2v13m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Kirim Kado</h3>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Petunjuk Lokasi</h3>
+                    <h3>RSVP WhatsApp Otomatis</h3>
+                    <p>Konfirmasi kehadiran langsung via WhatsApp dengan template otomatis</p>
                 </div>
             </div>
-        </section>
-        
-        <!-- Themes Section -->
-        <section class="themes" id="tema">
-            <h2 class="section-title">Pilihan Tema</h2>
-            
-            <!-- Filter Pills -->
-            <div class="filter-pills">
-                <button class="pill active" data-category="semua">Semua</button>
-                <button class="pill" data-category="wedding">Wedding</button>
-                <button class="pill" data-category="event">Event</button>
-                <button class="pill" data-category="khitanan">Khitanan</button>
-                <button class="pill" data-category="kids">Kids & Birthday</button>
-                <button class="pill" data-category="syukuran">Syukuran</button>
-                <button class="pill" data-category="party">Party & Dinner</button>
-                <button class="pill" data-category="graduation">Graduation</button>
-                <button class="pill" data-category="aqiqah">Aqiqah & Tasmiyah</button>
-                <button class="pill" data-category="umum">Umum & Seminar</button>
+        </div>
+    </section>
+
+    <!-- ========== CATALOG & PRICING SECTION ========== -->
+    <section class="catalog" id="katalog">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Pilih Tema Favoritmu</span>
+                <h2 class="section-title">Katalog & Harga Spesial</h2>
+                <p class="section-description">
+                    6 kategori tema dengan diskon hingga 50% - Limited time offer!
+                </p>
             </div>
             
-            <!-- Featured Theme -->
-            <div class="theme-featured" data-category="wedding">
-                <div class="theme-image">
-                    <img src="./assets/minimalis-cover.jpg" alt="Minimalist Light">
-                    <div class="theme-badge">Terlaris</div>
-                </div>
-                <div class="theme-content">
-                    <h3 class="theme-title">Minimalist Light</h3>
-                    <div class="theme-price">
-                        <span class="price-discount">Rp 99.000</span>
-                        <span class="price-original">Rp 198.000</span>
-                        <span class="discount-badge">50%</span>
+            <!-- Catalog Filter Tabs -->
+            <div class="catalog-filters">
+                <button class="filter-btn active" data-filter="all">Semua Tema</button>
+                <button class="filter-btn" data-filter="minimalist">Minimalist</button>
+                <button class="filter-btn" data-filter="art">Art & Exclusive</button>
+                <button class="filter-btn" data-filter="motion">Motion Premium</button>
+            </div>
+            
+            <div class="catalog-grid">
+                
+                <!-- MINIMALIST CATEGORY -->
+                <div class="catalog-card" data-category="minimalist">
+                    <div class="catalog-badge">Minimalist</div>
+                    <div class="discount-badge">50% OFF</div>
+                    <div class="catalog-image">
+                        <img src="assets/minimalis-cover.jpg" alt="Minimalist Light" class="catalog-cover-img">
                     </div>
-                    <div class="theme-actions">
-                        <a href="./minimalist-light/" class="btn-secondary" target="_blank">Lihat Preview</a>
-                        <a href="https://wa.me/6285136040583?text=Halo%20Kak%2C%20saya%20mau%20pesan%20tema%20Minimalist%20Light" class="btn-primary" target="_blank">Pesan</a>
+                    <div class="catalog-content">
+                        <h3>Minimalist Light</h3>
+                        <div class="catalog-price">
+                            <span class="price-original">Rp 99.000</span>
+                            <span class="price-promo">Rp 49.000</span>
+                        </div>
+                        <ul class="catalog-features">
+                            <li><i class="fas fa-check"></i> Desain Typography Elegan</li>
+                            <li><i class="fas fa-check"></i> Max 1 Foto Utama</li>
+                            <li><i class="fas fa-check"></i> RSVP & Buku Tamu</li>
+                            <li><i class="fas fa-check"></i> Countdown Timer</li>
+                            <li><i class="fas fa-check"></i> Google Maps</li>
+                        </ul>
+                        <div class="catalog-actions">
+                            <a href="#" class="btn btn-outline-small">
+                                <i class="fas fa-eye"></i> Preview
+                            </a>
+                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Minimalist%20Light%20(Rp49k)" class="btn btn-primary-small">
+                                <i class="fas fa-shopping-cart"></i> Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="catalog-card" data-category="minimalist">
+                    <div class="catalog-badge">Minimalist</div>
+                    <div class="discount-badge">50% OFF</div>
+                    <div class="catalog-image">
+                        <img src="assets/minimalis-cover.jpg" alt="Minimalist Dark" class="catalog-cover-img">
+                    </div>
+                    <div class="catalog-content">
+                        <h3>Minimalist Dark</h3>
+                        <div class="catalog-price">
+                            <span class="price-original">Rp 139.000</span>
+                            <span class="price-promo">Rp 69.000</span>
+                        </div>
+                        <ul class="catalog-features">
+                            <li><i class="fas fa-check"></i> Dark Theme Premium</li>
+                            <li><i class="fas fa-check"></i> Max 3 Foto</li>
+                            <li><i class="fas fa-check"></i> RSVP WhatsApp Auto</li>
+                            <li><i class="fas fa-check"></i> Amplop Digital</li>
+                            <li><i class="fas fa-check"></i> Musik Background</li>
+                        </ul>
+                        <div class="catalog-actions">
+                            <a href="#" class="btn btn-outline-small">
+                                <i class="fas fa-eye"></i> Preview
+                            </a>
+                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Minimalist%20Dark%20(Rp69k)" class="btn btn-primary-small">
+                                <i class="fas fa-shopping-cart"></i> Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ART & EXCLUSIVE CATEGORY -->
+                <div class="catalog-card" data-category="art">
+                    <div class="catalog-badge badge-art">Art & Exclusive</div>
+                    <div class="discount-badge">50% OFF</div>
+                    <div class="catalog-image">
+                        <img src="assets/minimalis-cover.jpg" alt="Art Floral" class="catalog-cover-img">
+                    </div>
+                    <div class="catalog-content">
+                        <h3>Art Floral / Rustic</h3>
+                        <div class="catalog-price">
+                            <span class="price-original">Rp 179.000</span>
+                            <span class="price-promo">Rp 89.000</span>
+                        </div>
+                        <ul class="catalog-features">
+                            <li><i class="fas fa-check"></i> Ilustrasi Floral Custom</li>
+                            <li><i class="fas fa-check"></i> Galeri 16-20 Foto</li>
+                            <li><i class="fas fa-check"></i> Love Story Timeline</li>
+                            <li><i class="fas fa-check"></i> QRIS Payment</li>
+                            <li><i class="fas fa-check"></i> Custom Nama Tamu</li>
+                        </ul>
+                        <div class="catalog-actions">
+                            <a href="#" class="btn btn-outline-small">
+                                <i class="fas fa-eye"></i> Preview
+                            </a>
+                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Art%20Floral%20(Rp89k)" class="btn btn-primary-small">
+                                <i class="fas fa-shopping-cart"></i> Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="catalog-card popular" data-category="art">
+                    <div class="catalog-badge badge-art">Art & Exclusive</div>
+                    <div class="discount-badge">50% OFF</div>
+                    <div class="popular-badge">Paling Laku</div>
+                    <div class="catalog-image">
+                        <img src="assets/minimalis-cover.jpg" alt="Exclusive Cultural" class="catalog-cover-img">
+                    </div>
+                    <div class="catalog-content">
+                        <h3>Exclusive Cultural / Adat</h3>
+                        <div class="catalog-price">
+                            <span class="price-original">Rp 230.000</span>
+                            <span class="price-promo">Rp 115.000</span>
+                        </div>
+                        <ul class="catalog-features">
+                            <li><i class="fas fa-check"></i> Desain Adat/Tradisional</li>
+                            <li><i class="fas fa-check"></i> Galeri hingga 30 Foto</li>
+                            <li><i class="fas fa-check"></i> Embed Video YouTube</li>
+                            <li><i class="fas fa-check"></i> Rundown Acara Detail</li>
+                            <li><i class="fas fa-check"></i> Multi Amplop Digital</li>
+                        </ul>
+                        <div class="catalog-actions">
+                            <a href="#" class="btn btn-outline-small">
+                                <i class="fas fa-eye"></i> Preview
+                            </a>
+                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Exclusive%20Cultural%20(Rp115k)" class="btn btn-primary-small">
+                                <i class="fas fa-shopping-cart"></i> Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MOTION PREMIUM CATEGORY -->
+                <div class="catalog-card" data-category="motion">
+                    <div class="catalog-badge badge-motion">Motion Premium</div>
+                    <div class="discount-badge">50% OFF</div>
+                    <div class="catalog-image">
+                        <img src="assets/minimalis-cover.jpg" alt="Motion Aesthetic" class="catalog-cover-img">
+                    </div>
+                    <div class="catalog-content">
+                        <h3>Motion Aesthetic</h3>
+                        <div class="catalog-price">
+                            <span class="price-original">Rp 299.000</span>
+                            <span class="price-promo">Rp 149.000</span>
+                        </div>
+                        <ul class="catalog-features">
+                            <li><i class="fas fa-check"></i> Smooth Motion Animation</li>
+                            <li><i class="fas fa-check"></i> Parallax Scroll Effect</li>
+                            <li><i class="fas fa-check"></i> Video Opening Banner</li>
+                            <li><i class="fas fa-check"></i> Interactive Elements</li>
+                            <li><i class="fas fa-check"></i> Premium Support 24/7</li>
+                        </ul>
+                        <div class="catalog-actions">
+                            <a href="#" class="btn btn-outline-small">
+                                <i class="fas fa-eye"></i> Preview
+                            </a>
+                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Motion%20Aesthetic%20(Rp149k)" class="btn btn-primary-small">
+                                <i class="fas fa-shopping-cart"></i> Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="catalog-card premium" data-category="motion">
+                    <div class="catalog-badge badge-motion">Motion Premium</div>
+                    <div class="discount-badge">50% OFF</div>
+                    <div class="vip-badge">VIP Luxury</div>
+                    <div class="catalog-image">
+                        <img src="assets/minimalis-cover.jpg" alt="Motion Luxury VIP" class="catalog-cover-img">
+                    </div>
+                    <div class="catalog-content">
+                        <h3>Motion Luxury VIP</h3>
+                        <div class="catalog-price">
+                            <span class="price-original">Rp 399.000</span>
+                            <span class="price-promo">Rp 199.000</span>
+                        </div>
+                        <ul class="catalog-features">
+                            <li><i class="fas fa-check"></i> Full Motion 3D Effects</li>
+                            <li><i class="fas fa-check"></i> Cinematic Video Hero</li>
+                            <li><i class="fas fa-check"></i> Custom Domain Ready</li>
+                            <li><i class="fas fa-check"></i> Unlimited Revisi</li>
+                            <li><i class="fas fa-check"></i> Lifetime Support</li>
+                        </ul>
+                        <div class="catalog-actions">
+                            <a href="#" class="btn btn-outline-small">
+                                <i class="fas fa-eye"></i> Preview
+                            </a>
+                            <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20pesan%20tema%20Motion%20Luxury%20VIP%20(Rp199k)" class="btn btn-primary-small">
+                                <i class="fas fa-shopping-cart"></i> Pesan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PORTFOLIO / SOCIAL PROOF ========== -->
+    <section class="portfolio" id="portofolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Real Project Showcase</span>
+                <h2 class="section-title">Karya Nyata dari Klien Kami</h2>
+                <p class="section-description">
+                    Lihat langsung hasil undangan digital yang sudah kami buat untuk klien tercinta
+                </p>
+            </div>
+            
+            <div class="portfolio-showcase">
+                <div class="portfolio-featured">
+                    <div class="portfolio-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect fill='%23E8D5C4' width='600' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Cormorant Garamond, serif' font-size='48' fill='%23C5A882'%3ENasik %26 Nabila%3C/text%3E%3C/svg%3E" alt="Wedding Nasik & Nabila">
+                        <div class="portfolio-overlay">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-label">
+                            <i class="fas fa-rings-wedding"></i>
+                            <span>Live Project</span>
+                        </div>
+                        <h3>Pernikahan Ahmad Nasik & Nabila Husna</h3>
+                        <p>Tema Minimalist Elegant dengan sentuhan modern. Dilengkapi RSVP WhatsApp, galeri foto pre-wedding, dan amplop digital QRIS.</p>
+                        
+                        <div class="portfolio-stats">
+                            <div class="stat">
+                                <i class="fas fa-eye"></i>
+                                <span>2,500+ Views</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-heart"></i>
+                                <span>850+ RSVP</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-star"></i>
+                                <span>5.0 Rating</span>
+                            </div>
+                        </div>
+                        
+                        <a href="./nasik-nabila/" class="btn btn-primary" target="_blank">
+                            <i class="fas fa-external-link-alt"></i>
+                            Lihat Undangan Live
+                        </a>
                     </div>
                 </div>
             </div>
             
-            <!-- Theme Grid -->
-            <div class="themes-grid">
-                <div class="theme-card" data-category="wedding">
-                    <div class="theme-image">
-                        <img src="./assets/minimalis-cover.jpg" alt="Maroon Floral">
-                        <div class="discount-badge">50%</div>
-                    </div>
-                    <div class="theme-content">
-                        <h3 class="theme-title">Maroon Floral<br><span class="theme-subtitle">(Nasik & Nabila)</span></h3>
-                        <div class="theme-price">
-                            <span class="price-discount">Rp 149.000</span>
-                            <span class="price-original">Rp 298.000</span>
+            <!-- Testimonials -->
+            <div class="testimonials">
+                <h3 class="testimonials-title">Kata Mereka yang Sudah Percaya</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
                         </div>
-                        <div class="theme-actions">
-                            <a href="./nasik-nabila/" class="btn-secondary-sm" target="_blank">Preview</a>
-                            <a href="https://wa.me/6285136040583?text=Halo%20Kak%2C%20saya%20mau%20pesan%20tema%20Maroon%20Floral%20(Nasik%20%26%20Nabila)" class="btn-primary-sm" target="_blank">Pesan</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="theme-card" data-category="event">
-                    <div class="theme-image">
-                        <img src="./assets/minimalis-cover.jpg" alt="Event & Diklat">
-                        <div class="discount-badge">50%</div>
-                    </div>
-                    <div class="theme-content">
-                        <h3 class="theme-title">Event & Diklat<br><span class="theme-subtitle">(UKM Kajian Islam)</span></h3>
-                        <div class="theme-price">
-                            <span class="price-discount">Rp 129.000</span>
-                            <span class="price-original">Rp 258.000</span>
-                        </div>
-                        <div class="theme-actions">
-                            <a href="./diklat-ukm/" class="btn-secondary-sm" target="_blank">Preview</a>
-                            <a href="https://wa.me/6285136040583?text=Halo%20Kak%2C%20saya%20mau%20pesan%20tema%20Event%20%26%20Diklat" class="btn-primary-sm" target="_blank">Pesan</a>
+                        <p>"Undangannya bagus banget! Tamu-tamu kami pada ngira ini mahal banget, padahal harganya super terjangkau. Fast response dan hasilnya WOW!"</p>
+                        <div class="testimonial-author">
+                            <strong>Dinda & Rizky</strong>
+                            <span>Jakarta, Desember 2024</span>
                         </div>
                     </div>
-                </div>
-                
-                <div class="theme-card" data-category="wedding">
-                    <div class="theme-image">
-                        <img src="./assets/minimalis-cover.jpg" alt="Minimalist Sage">
-                        <div class="discount-badge">50%</div>
-                    </div>
-                    <div class="theme-content">
-                        <h3 class="theme-title">Minimalist Sage</h3>
-                        <div class="theme-price">
-                            <span class="price-discount">Rp 99.000</span>
-                            <span class="price-original">Rp 198.000</span>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
                         </div>
-                        <div class="theme-actions">
-                            <a href="./minimalist-light/" class="btn-secondary-sm" target="_blank">Preview</a>
-                            <a href="https://wa.me/6285136040583?text=Halo%20Kak%2C%20saya%20mau%20pesan%20tema%20Minimalist%20Sage" class="btn-primary-sm" target="_blank">Pesan</a>
+                        <p>"Proses cepat, bener-bener 24 jam jadi! Fitur RSVP via WhatsApp-nya membantu banget buat ngatur catering. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <strong>Fitri & Andi</strong>
+                            <span>Bandung, Januari 2025</span>
                         </div>
                     </div>
-                </div>
-                
-                <div class="theme-card" data-category="wedding">
-                    <div class="theme-image">
-                        <img src="./assets/minimalis-cover.jpg" alt="Classic Ivory">
-                        <div class="discount-badge">50%</div>
-                    </div>
-                    <div class="theme-content">
-                        <h3 class="theme-title">Classic Ivory</h3>
-                        <div class="theme-price">
-                            <span class="price-discount">Rp 119.000</span>
-                            <span class="price-original">Rp 238.000</span>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
                         </div>
-                        <div class="theme-actions">
-                            <a href="./minimalist-light/" class="btn-secondary-sm" target="_blank">Preview</a>
-                            <a href="https://wa.me/6285136040583?text=Halo%20Kak%2C%20saya%20mau%20pesan%20tema%20Classic%20Ivory" class="btn-primary-sm" target="_blank">Pesan</a>
+                        <p>"Desainnya elegant dan loading cepat. Orangtua saya yang gaptek juga bisa buka undangannya dengan mudah. Thank you Inviteme!"</p>
+                        <div class="testimonial-author">
+                            <strong>Sari & Budi</strong>
+                            <span>Surabaya, Februari 2025</span>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
+
+<!-- ========== CARA PESAN SECTION (GAYA KARTU FITUR) ========== -->
+<section class="how-to-order" id="cara-pesan">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Mudah & Cepat</span>
+            <h2 class="section-title">Cara Pesan Undangan Digital</h2>
+            <p class="section-description">Hanya 4 langkah sederhana untuk mendapatkan undangan digital impianmu</p>
+        </div>
         
-        <!-- CTA Section -->
-        <section class="cta">
-            <h2 class="cta-title">Order Now</h2>
-            <p class="cta-description">Hubungi kami untuk konsultasi dan pemesanan undangan digital Anda</p>
+        <!-- GRID 4 KARTU MENYERUPAI SECTION FITUR (BERWARNA MAROON) -->
+        <div class="steps-grid-feature-style">
+            <div class="step-card-maroon">
+                <div class="step-icon-white">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="step-number-tag">01</div>
+                <h3>Pilih Tema</h3>
+                <p>Browse katalog dan tentukan desain terbaik yang sesuai acaramu.</p>
+            </div>
             
-            <div class="cta-buttons">
-                <a href="https://wa.me/6285136040583" class="btn-cta-whatsapp" target="_blank" rel="noopener">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/>
-                    </svg>
-                    WhatsApp
-                </a>
-                <a href="https://www.instagram.com/abdullah_elardasy" class="btn-cta-instagram" target="_blank" rel="noopener">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
-                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-                        <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
-                    </svg>
-                    Instagram
-                </a>
+            <div class="step-card-maroon">
+                <div class="step-icon-white">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="step-number-tag">02</div>
+                <h3>Kirim Data</h3>
+                <p>Hubungi WhatsApp kami & kirimkan data lengkap acara.</p>
             </div>
-        </section>
+            
+            <div class="step-card-maroon">
+                <div class="step-icon-white">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="step-number-tag">03</div>
+                <h3>Proses Kilat</h3>
+                <p>Tim langsung mengerjakan undanganmu dalam waktu 1x24 jam.</p>
+            </div>
+            
+            <div class="step-card-maroon">
+                <div class="step-icon-white">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="step-number-tag">04</div>
+                <h3>Siap Disebar</h3>
+                <p>Undangan jadi! Bagikan link unik ke seluruh tamu tanpa batas.</p>
+            </div>
+        </div>
         
-        <!-- Footer -->
-        <footer class="footer">
-            <p class="footer-text">© 2025 Inviteme · <a href="https://inviteme.my.id" class="footer-link">inviteme.my.id</a></p>
-            <p class="footer-text">Undangan Digital Website</p>
-        </footer>
-        
+        <div class="cta-box" style="text-align: center; margin-top: 3rem;">
+            <h3>Siap Mulai Bikin Undangan?</h3>
+            <p style="margin-bottom: 1rem;">Konsultasi gratis dan dapatkan rekomendasi tema terbaik untukmu</p>
+            <a href="https://wa.me/6285136040583?text=Halo%20Kak,%20saya%20mau%20konsultasi%20untuk%20undangan%20digital" class="btn btn-primary btn-large">
+                <i class="fab fa-whatsapp"></i> Mulai Konsultasi Gratis
+            </a>
+        </div>
     </div>
-    
-    <!-- JavaScript -->
+</section>
+
+    <!-- ========== FAQ SECTION ========== -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Punya Pertanyaan?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-description">
+                    Temukan jawaban atas pertanyaan yang sering ditanyakan
+                </p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Berapa lama proses pengerjaannya?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Proses pengerjaan undangan digital hanya membutuhkan waktu <strong>1x24 jam</strong> sejak data lengkap diterima dan pembayaran dikonfirmasi. Untuk tema premium dengan custom request khusus, bisa memakan waktu maksimal 2x24 jam.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Berapa kali batas revisinya?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Setiap paket mendapatkan <strong>2x revisi gratis</strong> untuk penyesuaian kecil seperti typo, ganti foto, atau ubah warna. Untuk tema Motion Luxury VIP, kami berikan <strong>unlimited revisi</strong> sampai kamu puas!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Bagaimana cara menyebarkan nama tamu yang berbeda-beda?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sangat mudah! Undangan dilengkapi fitur <strong>Custom Nama Tamu</strong>. Kamu tinggal tambahkan parameter "?to=NamaTamu" di akhir link. Contoh: inviteme.com/undanganmu?to=Budi. Nama tamu akan otomatis muncul di undangan. Kami juga menyediakan tool generator link untuk memudahkanmu!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Berapa lama masa aktif undangannya?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Undangan digital akan aktif <strong>selamanya</strong> (permanent hosting). Jadi kamu dan tamu bisa mengaksesnya kapan saja, bahkan setelah acara selesai. Cocok untuk kenang-kenangan digital!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Apakah bisa custom request desain sesuai keinginan?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tentu bisa! Semua tema kami bisa dikustomisasi sesuai dengan keinginanmu. Mulai dari warna, font, layout, hingga tambahan section khusus. Diskusikan kebutuhanmu dengan tim kami via WhatsApp.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Bagaimana cara pembayarannya?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Pembayaran bisa melalui <strong>Transfer Bank (BCA, Mandiri, BRI)</strong> atau <strong>E-wallet (DANA, OVO, GoPay)</strong>. Setelah transfer, kirimkan bukti pembayaran ke WhatsApp kami untuk konfirmasi. Kami akan langsung proses setelah pembayaran terverifikasi.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-cta">
+                <p>Masih ada pertanyaan lain?</p>
+                <a href="https://wa.me/6285136040583?text=Halo,%20saya%20mau%20tanya%20seputar%20undangan%20digital" class="btn btn-secondary">
+                    <i class="fab fa-whatsapp"></i>
+                    Tanya Langsung via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER SECTION ========== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <!-- Logo Bulat & Teks Inviteme di Footer -->
+                <div class="footer-logo-wrap">
+                    <img src="assets/icons-logos/logo-inviteme.png" alt="Logo Inviteme" class="footer-logo-img">
+                    <span class="footer-logo-text">Inviteme</span>
+                </div>
+                <p class="footer-tagline">
+                    Wujudkan undangan digital impianmu dengan desain elegan dan fitur lengkap. Momen spesialmu layak untuk tampil sempurna.
+                </p>
+                <!-- Sosmed 2 Saja: WhatsApp & Instagram -->
+                <div class="footer-socials">
+                    <a href="https://instagram.com/abdullah_elardasy" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/6285136040583" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#fitur">Fitur Unggulan</a></li>
+                        <li><a href="#katalog">Katalog & Harga</a></li>
+                        <li><a href="#portofolio">Portofolio</a></li>
+                        <li><a href="#cara-pesan">Cara Pesan</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#">Undangan Pernikahan</a></li>
+                        <li><a href="#">Undangan Khitanan</a></li>
+                        <li><a href="#">Undangan Ulang Tahun</a></li>
+                        <li><a href="#">Undangan Organisasi</a></li> <!-- Tambahan Layanan Organisasi -->
+                        <li><a href="#">Custom Domain</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Hubungi Kami</h4>
+                    <ul>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6285136040583">+62 851-3604-0583</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@inviteme.my.id">hello@inviteme.my.id</a></li>
+                        <li><i class="fas fa-clock"></i> <span>Senin - Minggu, 08:00 - 22:00</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 <strong>Inviteme</strong>. All rights reserved.</p>
+            <p class="footer-creator">Created with <i class="fas fa-heart"></i> by <a href="https://instagram.com/abdullah_elardasy" target="_blank">@abdullah_elardasy</a></p>
+        </div>
+    </div>
+</footer>
+
+    <!-- ========== BACK TO TOP BUTTON ========== -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ========== CUSTOM JAVASCRIPT ========== -->
     <script src="script.js"></script>
 </body>
 </html>
