@@ -231,27 +231,23 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 100);
     
     // ========== FEATURE CARDS STAGGERED ANIMATION ==========
+    // Auto-float animation is handled purely via CSS @keyframes featureFloat
+    // No JS transform overrides needed
     const featureCards = document.querySelectorAll('.feature-card');
     const featureObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
+        entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }, index * 100);
+                entry.target.style.visibility = 'visible';
             }
         });
     }, { threshold: 0.1 });
     
     featureCards.forEach(card => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(50px)';
-        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         featureObserver.observe(card);
     });
     
     // ========== CATALOG CARDS STAGGERED ANIMATION ==========
-    const catalogCardsAnim = document.querySelectorAll('.catalog-card');
+    const catalogCardsAnim = document.querySelectorAll('.theme-card');
     const catalogObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry, index) => {
             if (entry.isIntersecting) {
@@ -265,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     catalogCardsAnim.forEach(card => {
         card.style.opacity = '0';
-        card.style.transform = 'translateY(50px)';
+        card.style.transform = 'translateY(30px)';
         card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         catalogObserver.observe(card);
     });
@@ -509,109 +505,48 @@ if (backToTopBtn) {
 }
 
 
-// ========== THEME CAROUSEL ==========
-document.addEventListener('DOMContentLoaded', function() {
-    const carousel = document.getElementById('themeCarousel');
-    const prevBtn = document.getElementById('carouselPrev');
-    const nextBtn = document.getElementById('carouselNext');
-    const dotsContainer = document.getElementById('carouselDots');
-    
-    if (carousel && prevBtn && nextBtn && dotsContainer) {
-        const cards = carousel.querySelectorAll('.theme-carousel-card');
-        const cardWidth = 280 + 24; // card width + gap
-        let currentIndex = 0;
-        
-        // Create dots
-        cards.forEach((_, index) => {
-            const dot = document.createElement('div');
-            dot.classList.add('carousel-dot');
-            if (index === 0) dot.classList.add('active');
-            dot.addEventListener('click', () => scrollToCard(index));
-            dotsContainer.appendChild(dot);
-        });
-        
-        const dots = dotsContainer.querySelectorAll('.carousel-dot');
-        
-        function updateDots() {
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentIndex);
+// ========== THEME MINI-SLIDERS (3 slides per card) ==========
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-slider]').forEach(function (slider) {
+        const slides = slider.querySelectorAll('.tc-slide');
+        const dots   = slider.querySelectorAll('.tc-dot');
+        if (!slides.length) return;
+
+        let current = 0;
+        let timer;
+
+        function goTo(idx) {
+            slides[current].classList.remove('active');
+            dots[current] && dots[current].classList.remove('active');
+            current = (idx + slides.length) % slides.length;
+            slides[current].classList.add('active');
+            dots[current] && dots[current].classList.add('active');
+        }
+
+        function startAuto() {
+            clearInterval(timer);
+            timer = setInterval(function () { goTo(current + 1); }, 2800);
+        }
+
+        // Dot click
+        dots.forEach(function (dot) {
+            dot.addEventListener('click', function (e) {
+                e.stopPropagation();
+                goTo(parseInt(this.getAttribute('data-idx'), 10));
+                startAuto();
             });
-        }
-        
-        function updateCenterCard() {
-            cards.forEach((card, index) => {
-                card.classList.toggle('center', index === currentIndex);
-            });
-        }
-        
-        function scrollToCard(index) {
-            currentIndex = Math.max(0, Math.min(index, cards.length - 1));
-            carousel.scrollTo({
-                left: currentIndex * cardWidth,
-                behavior: 'smooth'
-            });
-            updateDots();
-            updateCenterCard();
-        }
-        
-        prevBtn.addEventListener('click', () => {
-            if (currentIndex > 0) {
-                scrollToCard(currentIndex - 1);
-            }
         });
-        
-        nextBtn.addEventListener('click', () => {
-            if (currentIndex < cards.length - 1) {
-                scrollToCard(currentIndex + 1);
-            }
+
+        // Touch swipe
+        let tx = 0;
+        slider.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].screenX; }, { passive: true });
+        slider.addEventListener('touchend', function (e) {
+            const diff = tx - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
         });
-        
-        // Touch swipe support
-        let touchStartX = 0;
-        let touchEndX = 0;
-        
-        carousel.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        });
-        
-        carousel.addEventListener('touchend', (e) => {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-        });
-        
-        function handleSwipe() {
-            if (touchStartX - touchEndX > 50) {
-                // Swipe left
-                if (currentIndex < cards.length - 1) {
-                    scrollToCard(currentIndex + 1);
-                }
-            }
-            if (touchEndX - touchStartX > 50) {
-                // Swipe right
-                if (currentIndex > 0) {
-                    scrollToCard(currentIndex - 1);
-                }
-            }
-        }
-        
-        // Initialize center card
-        updateCenterCard();
-        
-        // Update on scroll (for direct scroll interaction)
-        let scrollTimeout;
-        carousel.addEventListener('scroll', () => {
-            clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => {
-                const scrollLeft = carousel.scrollLeft;
-                const newIndex = Math.round(scrollLeft / cardWidth);
-                if (newIndex !== currentIndex) {
-                    currentIndex = newIndex;
-                    updateDots();
-                    updateCenterCard();
-                }
-            }, 100);
-        });
-    }
+
+        startAuto();
+    });
 });
 
 // ========== PORTFOLIO MODAL ==========
@@ -622,14 +557,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const modalOverlay = document.getElementById('modalOverlay');
     
     if (modalBtn && modal && modalClose && modalOverlay) {
-        // Open modal
-        modalBtn.addEventListener('click', (e) => {
+        modalBtn.addEventListener('click', function (e) {
             e.preventDefault();
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         });
         
-        // Close modal
         function closeModal() {
             modal.classList.remove('active');
             document.body.style.overflow = '';
@@ -638,11 +571,8 @@ document.addEventListener('DOMContentLoaded', function() {
         modalClose.addEventListener('click', closeModal);
         modalOverlay.addEventListener('click', closeModal);
         
-        // Close on ESC key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                closeModal();
-            }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
         });
     }
 });
