@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Undangan Digital – [Nama Acara] – dibuat dengan ❤️ oleh Inviteme">
+  <title>Undangan Digital | [Nama Acara]</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons-logos/logo-inviteme.svg">
+
+  <!-- Fonts: Playfair Display (heading) + Playball (script) + Montserrat (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Playball&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     COVER GATE — full-screen lock before invitation is opened
+     ============================================================ -->
+<div id="coverGate" class="cover-gate" role="dialog" aria-modal="true" aria-label="Pembuka Undangan">
+  <div class="cover-gate__inner">
+
+    <!-- Floral botanical ornament — Cover Gate -->
+    <div class="cover-gate__ornament floral-ornament" aria-hidden="true">
+      <!-- Top-left cluster -->
+      <svg class="floral-tl sway-leaf" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" width="130" height="130">
+        <!-- Stem -->
+        <path d="M80 150 C75 120, 60 90, 40 60" stroke="#5E6E58" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <!-- Leaves -->
+        <path d="M60 90 C45 75, 30 80, 35 65 C50 60, 65 72, 60 90Z" fill="#5E6E58" opacity="0.55"/>
+        <path d="M50 110 C38 100, 22 108, 28 93 C42 88, 55 100, 50 110Z" fill="#5E6E58" opacity="0.4"/>
+        <!-- Rose bloom 1 -->
+        <circle cx="38" cy="58" r="13" fill="#E6C2C7" opacity="0.7"/>
+        <circle cx="38" cy="58" r="8"  fill="#A85564" opacity="0.55"/>
+        <circle cx="38" cy="58" r="4"  fill="#A85564" opacity="0.9"/>
+        <!-- Petals -->
+        <ellipse cx="38" cy="45" rx="5" ry="7" fill="#E6C2C7" opacity="0.6" transform="rotate(-10,38,45)"/>
+        <ellipse cx="50" cy="52" rx="5" ry="7" fill="#E6C2C7" opacity="0.6" transform="rotate(45,50,52)"/>
+        <ellipse cx="48" cy="66" rx="5" ry="7" fill="#C9808E" opacity="0.55" transform="rotate(100,48,66)"/>
+        <ellipse cx="26" cy="66" rx="5" ry="7" fill="#C9808E" opacity="0.55" transform="rotate(-80,26,66)"/>
+        <ellipse cx="26" cy="52" rx="5" ry="7" fill="#E6C2C7" opacity="0.6" transform="rotate(-40,26,52)"/>
+        <!-- Rose bud 2 -->
+        <path d="M72 100 C68 92, 72 85, 78 88 C76 94, 72 100 72 100Z" fill="#A85564" opacity="0.6"/>
+        <path d="M72 100 C76 92, 80 86, 78 88 C76 94, 72 100 72 100Z" fill="#C9808E" opacity="0.5"/>
+        <!-- Small dots -->
+        <circle cx="55" cy="75" r="2" fill="#E6C2C7" opacity="0.7"/>
+        <circle cx="45" cy="130" r="1.5" fill="#A85564" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <p class="cover-gate__label">Undangan Pernikahan</p>
+
+    <h1 class="cover-gate__couple">
+      [Nama Mempelai Pria]
+      <span class="cover-gate__and">&amp;</span>
+      [Nama Mempelai Wanita]
+    </h1>
+
+    <div class="cover-gate__divider" aria-hidden="true"></div>
+
+    <p class="cover-gate__guest-label">Kepada Yth.</p>
+    <p class="cover-gate__guest-name" id="guestName">Tamu Undangan</p>
+
+    <button class="cover-gate__btn" id="openBtn" type="button">
+      <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+      Buka Undangan
+    </button>
+
+    <p class="cover-gate__footer-hint">Sentuh tombol untuk membuka undangan</p>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     MAIN INVITATION CONTENT (hidden until gate is opened)
+     ============================================================ -->
+<main id="mainContent" class="main-content" aria-hidden="true">
+
+  <!-- === HERO / PEMBUKA === -->
+  <section class="section hero-section" id="hero">
+    <!-- Floral corner — top-right -->
+    <div class="floral-corner floral-corner--tr" aria-hidden="true">
+      <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+        <path d="M110 0 C90 20, 70 15, 55 40" stroke="#5E6E58" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M80 25 C68 15, 55 22, 60 35 C72 38, 82 30, 80 25Z" fill="#5E6E58" opacity="0.45"/>
+        <circle cx="52" cy="43" r="11" fill="#E6C2C7" opacity="0.65"/>
+        <circle cx="52" cy="43" r="6"  fill="#A85564" opacity="0.55"/>
+        <ellipse cx="52" cy="32" rx="4" ry="6" fill="#E6C2C7" opacity="0.6" transform="rotate(-5,52,32)"/>
+        <ellipse cx="62" cy="38" rx="4" ry="6" fill="#E6C2C7" opacity="0.6" transform="rotate(50,62,38)"/>
+        <ellipse cx="58" cy="53" rx="4" ry="6" fill="#C9808E" opacity="0.5" transform="rotate(110,58,53)"/>
+        <ellipse cx="43" cy="52" rx="4" ry="6" fill="#C9808E" opacity="0.5" transform="rotate(-100,43,52)"/>
+        <ellipse cx="41" cy="39" rx="4" ry="6" fill="#E6C2C7" opacity="0.6" transform="rotate(-45,41,39)"/>
+        <circle cx="72" cy="18" r="3"  fill="#E6C2C7" opacity="0.5"/>
+      </svg>
+    </div>
+    <!-- Floral corner — bottom-left -->
+    <div class="floral-corner floral-corner--bl" aria-hidden="true">
+      <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 110 C20 90, 15 70, 40 55" stroke="#5E6E58" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M28 83 C18 70, 25 58, 38 63 C40 76, 32 85, 28 83Z" fill="#5E6E58" opacity="0.4"/>
+        <circle cx="43" cy="52" r="12" fill="#E6C2C7" opacity="0.6"/>
+        <circle cx="43" cy="52" r="7"  fill="#A85564" opacity="0.5"/>
+        <ellipse cx="43" cy="40" rx="4.5" ry="6.5" fill="#E6C2C7" opacity="0.6"/>
+        <ellipse cx="54" cy="47" rx="4.5" ry="6.5" fill="#E6C2C7" opacity="0.55" transform="rotate(50,54,47)"/>
+        <ellipse cx="50" cy="63" rx="4.5" ry="6.5" fill="#C9808E" opacity="0.5" transform="rotate(110,50,63)"/>
+        <ellipse cx="34" cy="62" rx="4.5" ry="6.5" fill="#C9808E" opacity="0.5" transform="rotate(-100,34,62)"/>
+        <ellipse cx="32" cy="47" rx="4.5" ry="6.5" fill="#E6C2C7" opacity="0.55" transform="rotate(-45,32,47)"/>
+      </svg>
+    </div>
+    <!-- Hero photo placeholder -->
+    <div class="hero-photo">
+      <div class="photo-placeholder photo-placeholder--hero" aria-label="Foto Utama">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="400" height="500" fill="var(--bg-surface)"/>
+          <rect x="150" y="140" width="100" height="130" rx="50" fill="var(--border-color)"/>
+          <ellipse cx="200" cy="360" rx="90" ry="60" fill="var(--border-color)"/>
+          <text x="200" y="460" text-anchor="middle" font-family="sans-serif" font-size="13" fill="var(--text-muted)">Foto Utama</text>
+        </svg>
+        <!-- Replace <img src="./assets/hero.jpg" alt="Foto Utama"> -->
+      </div>
+    </div>
+
+    <div class="hero-text reveal-on-scroll">
+      <p class="hero-label">Pernikahan</p>
+      <h2 class="hero-couple">
+        [Nama Pria]
+        <span class="hero-and">&amp;</span>
+        [Nama Wanita]
+      </h2>
+      <p class="hero-date">Ahad, 01 Januari 2026</p>
+      <div class="hero-divider" aria-hidden="true"></div>
+      <p class="hero-quote">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan
+        dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya."
+        <br><em>– QS. Ar-Rum: 21</em>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- === PROFIL MEMPELAI === -->
+  <section class="section profile-section reveal-on-scroll" id="profile">
+    <div class="section-header">
+      <span class="section-label">Dua Hati Bersatu</span>
+      <h2 class="section-title">Mempelai</h2>
+    </div>
+
+    <div class="profile-grid">
+      <!-- Mempelai Pria -->
+      <div class="profile-card">
+        <div class="profile-photo">
+          <div class="photo-placeholder photo-placeholder--portrait" aria-label="Foto Mempelai Pria">
+            <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="300" height="400" fill="var(--bg-surface)"/>
+              <rect x="100" y="80" width="100" height="130" rx="50" fill="var(--border-color)"/>
+              <ellipse cx="150" cy="310" rx="80" ry="55" fill="var(--border-color)"/>
+              <text x="150" y="380" text-anchor="middle" font-family="sans-serif" font-size="12" fill="var(--text-muted)">Foto Pria</text>
+            </svg>
+            <!-- Replace: <img src="./assets/pria.jpg" alt="Foto Mempelai Pria"> -->
+          </div>
+        </div>
+        <div class="profile-info">
+          <h3 class="profile-name">[Nama Lengkap Pria]</h3>
+          <p class="profile-parent">Putra dari Bapak [Nama Ayah] &amp; Ibu [Nama Ibu]</p>
+          <a href="https://instagram.com/" class="profile-ig" target="_blank" rel="noopener">
+            <i class="fab fa-instagram" aria-hidden="true"></i> @nama_instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- Mempelai Wanita -->
+      <div class="profile-card">
+        <div class="profile-photo">
+          <div class="photo-placeholder photo-placeholder--portrait" aria-label="Foto Mempelai Wanita">
+            <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="300" height="400" fill="var(--bg-surface)"/>
+              <rect x="100" y="80" width="100" height="130" rx="50" fill="var(--border-color)"/>
+              <ellipse cx="150" cy="310" rx="80" ry="55" fill="var(--border-color)"/>
+              <text x="150" y="380" text-anchor="middle" font-family="sans-serif" font-size="12" fill="var(--text-muted)">Foto Wanita</text>
+            </svg>
+            <!-- Replace: <img src="./assets/wanita.jpg" alt="Foto Mempelai Wanita"> -->
+          </div>
+        </div>
+        <div class="profile-info">
+          <h3 class="profile-name">[Nama Lengkap Wanita]</h3>
+          <p class="profile-parent">Putri dari Bapak [Nama Ayah] &amp; Ibu [Nama Ibu]</p>
+          <a href="https://instagram.com/" class="profile-ig" target="_blank" rel="noopener">
+            <i class="fab fa-instagram" aria-hidden="true"></i> @nama_instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Floral section divider -->
+  <div class="floral-divider" aria-hidden="true">
+    <svg viewBox="0 0 320 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <line x1="0" y1="24" x2="115" y2="24" stroke="#EADCD9" stroke-width="1"/>
+      <!-- Center rose -->
+      <circle cx="160" cy="24" r="12" fill="#E6C2C7" opacity="0.5"/>
+      <circle cx="160" cy="24" r="7"  fill="#A85564" opacity="0.45"/>
+      <ellipse cx="160" cy="12" rx="4" ry="6" fill="#E6C2C7" opacity="0.55"/>
+      <ellipse cx="171" cy="18" rx="4" ry="6" fill="#E6C2C7" opacity="0.5" transform="rotate(50,171,18)"/>
+      <ellipse cx="168" cy="31" rx="4" ry="6" fill="#C9808E" opacity="0.45" transform="rotate(110,168,31)"/>
+      <ellipse cx="152" cy="32" rx="4" ry="6" fill="#C9808E" opacity="0.45" transform="rotate(-100,152,32)"/>
+      <ellipse cx="150" cy="18" rx="4" ry="6" fill="#E6C2C7" opacity="0.5" transform="rotate(-45,150,18)"/>
+      <!-- Leaves -->
+      <path d="M145 24 C138 18, 128 20, 130 28 C138 30, 145 24 145 24Z" fill="#5E6E58" opacity="0.4"/>
+      <path d="M175 24 C182 18, 192 20, 190 28 C182 30, 175 24 175 24Z" fill="#5E6E58" opacity="0.4"/>
+      <line x1="205" y1="24" x2="320" y2="24" stroke="#EADCD9" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- === LOVE STORY TIMELINE === -->
+  <section class="section timeline-section reveal-on-scroll" id="lovestory">
+    <div class="section-header">
+      <span class="section-label">Perjalanan Cinta</span>
+      <h2 class="section-title">Kisah Kita</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline__stem" aria-hidden="true"></div>
+
+      <div class="timeline__item reveal-on-scroll">
+        <div class="timeline__dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+            <circle cx="12" cy="12" r="10" fill="#E6C2C7" opacity="0.7"/>
+            <circle cx="12" cy="12" r="6"  fill="#A85564" opacity="0.6"/>
+            <ellipse cx="12" cy="6"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.65"/>
+            <ellipse cx="17" cy="9"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(50,17,9)"/>
+            <ellipse cx="15" cy="17" rx="3" ry="4.5" fill="#C9808E" opacity="0.55" transform="rotate(110,15,17)"/>
+            <ellipse cx="9"  cy="17" rx="3" ry="4.5" fill="#C9808E" opacity="0.55" transform="rotate(-100,9,17)"/>
+            <ellipse cx="7"  cy="9"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(-45,7,9)"/>
+          </svg>
+        </div>
+        <div class="timeline__card">
+          <span class="timeline__year">2020</span>
+          <h3 class="timeline__title">Pertama Bertemu</h3>
+          <p class="timeline__desc">Momen pertama yang tak terlupakan, saat dua hati mulai berkenalan.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item reveal-on-scroll">
+        <div class="timeline__dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+            <circle cx="12" cy="12" r="10" fill="#E6C2C7" opacity="0.7"/>
+            <circle cx="12" cy="12" r="6"  fill="#A85564" opacity="0.6"/>
+            <ellipse cx="12" cy="6"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.65"/>
+            <ellipse cx="17" cy="9"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(50,17,9)"/>
+            <ellipse cx="15" cy="17" rx="3" ry="4.5" fill="#C9808E" opacity="0.55" transform="rotate(110,15,17)"/>
+            <ellipse cx="9"  cy="17" rx="3" ry="4.5" fill="#C9808E" opacity="0.55" transform="rotate(-100,9,17)"/>
+            <ellipse cx="7"  cy="9"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(-45,7,9)"/>
+          </svg>
+        </div>
+        <div class="timeline__card">
+          <span class="timeline__year">2021</span>
+          <h3 class="timeline__title">Menjalin Kasih</h3>
+          <p class="timeline__desc">Bersama melewati hari-hari indah, membangun kenangan berharga.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item reveal-on-scroll">
+        <div class="timeline__dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+            <circle cx="12" cy="12" r="10" fill="#E6C2C7" opacity="0.7"/>
+            <circle cx="12" cy="12" r="6"  fill="#A85564" opacity="0.6"/>
+            <ellipse cx="12" cy="6"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.65"/>
+            <ellipse cx="17" cy="9"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(50,17,9)"/>
+            <ellipse cx="15" cy="17" rx="3" ry="4.5" fill="#C9808E" opacity="0.55" transform="rotate(110,15,17)"/>
+            <ellipse cx="9"  cy="17" rx="3" ry="4.5" fill="#C9808E" opacity="0.55" transform="rotate(-100,9,17)"/>
+            <ellipse cx="7"  cy="9"  rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(-45,7,9)"/>
+          </svg>
+        </div>
+        <div class="timeline__card">
+          <span class="timeline__year">2024</span>
+          <h3 class="timeline__title">Lamaran</h3>
+          <p class="timeline__desc">Ikatan resmi dipersembahkan, janji untuk bersama selamanya.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item reveal-on-scroll">
+        <div class="timeline__dot timeline__dot--last" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+            <circle cx="12" cy="12" r="10" fill="#A85564" opacity="0.85"/>
+            <circle cx="12" cy="12" r="6"  fill="#A85564"/>
+            <ellipse cx="12" cy="6"  rx="3" ry="4.5" fill="#ffffff" opacity="0.7"/>
+            <ellipse cx="17" cy="9"  rx="3" ry="4.5" fill="#ffffff" opacity="0.65" transform="rotate(50,17,9)"/>
+            <ellipse cx="15" cy="17" rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(110,15,17)"/>
+            <ellipse cx="9"  cy="17" rx="3" ry="4.5" fill="#E6C2C7" opacity="0.6"  transform="rotate(-100,9,17)"/>
+            <ellipse cx="7"  cy="9"  rx="3" ry="4.5" fill="#ffffff" opacity="0.65" transform="rotate(-45,7,9)"/>
+          </svg>
+        </div>
+        <div class="timeline__card timeline__card--highlight">
+          <span class="timeline__year">2026</span>
+          <h3 class="timeline__title">Pernikahan 💍</h3>
+          <p class="timeline__desc">Menyempurnakan separuh agama, bersatu dalam ikatan suci pernikahan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floral section divider -->
+  <div class="floral-divider" aria-hidden="true">
+    <svg viewBox="0 0 320 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <line x1="0" y1="24" x2="115" y2="24" stroke="#EADCD9" stroke-width="1"/>
+      <circle cx="160" cy="24" r="12" fill="#E6C2C7" opacity="0.5"/>
+      <circle cx="160" cy="24" r="7"  fill="#A85564" opacity="0.45"/>
+      <ellipse cx="160" cy="12" rx="4" ry="6" fill="#E6C2C7" opacity="0.55"/>
+      <ellipse cx="171" cy="18" rx="4" ry="6" fill="#E6C2C7" opacity="0.5" transform="rotate(50,171,18)"/>
+      <ellipse cx="168" cy="31" rx="4" ry="6" fill="#C9808E" opacity="0.45" transform="rotate(110,168,31)"/>
+      <ellipse cx="152" cy="32" rx="4" ry="6" fill="#C9808E" opacity="0.45" transform="rotate(-100,152,32)"/>
+      <ellipse cx="150" cy="18" rx="4" ry="6" fill="#E6C2C7" opacity="0.5" transform="rotate(-45,150,18)"/>
+      <path d="M145 24 C138 18, 128 20, 130 28 C138 30, 145 24 145 24Z" fill="#5E6E58" opacity="0.4"/>
+      <path d="M175 24 C182 18, 192 20, 190 28 C182 30, 175 24 175 24Z" fill="#5E6E58" opacity="0.4"/>
+      <line x1="205" y1="24" x2="320" y2="24" stroke="#EADCD9" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- === COUNTDOWN & DETAIL ACARA === -->
+  <section class="section event-section reveal-on-scroll" id="event">
+    <div class="section-header">
+      <span class="section-label">Hitung Mundur</span>
+      <h2 class="section-title">Hari Bahagia</h2>
+    </div>
+
+    <!-- Countdown — set data-target-date to your event datetime (ISO 8601) -->
+    <div class="countdown" id="countdown" data-target-date="2026-01-01T08:00:00">
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-days">00</span>
+        <span class="countdown-lbl">Hari</span>
+      </div>
+      <span class="countdown-sep" aria-hidden="true">:</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-hours">00</span>
+        <span class="countdown-lbl">Jam</span>
+      </div>
+      <span class="countdown-sep" aria-hidden="true">:</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-mins">00</span>
+        <span class="countdown-lbl">Menit</span>
+      </div>
+      <span class="countdown-sep" aria-hidden="true">:</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cd-secs">00</span>
+        <span class="countdown-lbl">Detik</span>
+      </div>
+    </div>
+
+    <!-- Event schedule cards -->
+    <div class="event-cards">
+      <div class="event-card">
+        <div class="event-card__icon" aria-hidden="true">
+          <i class="fas fa-mosque"></i>
+        </div>
+        <h3 class="event-card__title">Akad Nikah</h3>
+        <p class="event-card__date">Ahad, 01 Januari 2026</p>
+        <p class="event-card__time">08.00 – 10.00 WIB</p>
+        <p class="event-card__venue">[Nama Gedung / Masjid]</p>
+        <p class="event-card__address">[Alamat Lengkap], [Kota]</p>
+        <a href="https://maps.google.com/?q=-6.200000,106.816666"
+           class="event-card__map-btn" target="_blank" rel="noopener">
+          <i class="fas fa-map-location-dot" aria-hidden="true"></i> Buka Maps
+        </a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card__icon" aria-hidden="true">
+          <i class="fas fa-champagne-glasses"></i>
+        </div>
+        <h3 class="event-card__title">Resepsi</h3>
+        <p class="event-card__date">Ahad, 01 Januari 2026</p>
+        <p class="event-card__time">11.00 – 14.00 WIB</p>
+        <p class="event-card__venue">[Nama Gedung Resepsi]</p>
+        <p class="event-card__address">[Alamat Lengkap], [Kota]</p>
+        <a href="https://maps.google.com/?q=-6.200000,106.816666"
+           class="event-card__map-btn" target="_blank" rel="noopener">
+          <i class="fas fa-map-location-dot" aria-hidden="true"></i> Buka Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- === GALERI FOTO === -->
+  <section class="section gallery-section reveal-on-scroll" id="gallery">
+    <div class="section-header">
+      <span class="section-label">Momen Bersama</span>
+      <h2 class="section-title">Galeri Foto</h2>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- 6 placeholder tiles; replace src values with real photos -->
+      <div class="gallery-item" data-src="./assets/photo-1.jpg" tabindex="0" role="button" aria-label="Foto 1">
+        <div class="photo-placeholder photo-placeholder--square">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="400" height="400" fill="var(--bg-surface)"/>
+            <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="var(--text-muted)">Foto 1</text>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" data-src="./assets/photo-2.jpg" tabindex="0" role="button" aria-label="Foto 2">
+        <div class="photo-placeholder photo-placeholder--square">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="400" height="400" fill="var(--bg-surface)"/>
+            <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="var(--text-muted)">Foto 2</text>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" data-src="./assets/photo-3.jpg" tabindex="0" role="button" aria-label="Foto 3">
+        <div class="photo-placeholder photo-placeholder--square">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="400" height="400" fill="var(--bg-surface)"/>
+            <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="var(--text-muted)">Foto 3</text>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" data-src="./assets/photo-4.jpg" tabindex="0" role="button" aria-label="Foto 4">
+        <div class="photo-placeholder photo-placeholder--square">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="400" height="400" fill="var(--bg-surface)"/>
+            <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="var(--text-muted)">Foto 4</text>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" data-src="./assets/photo-5.jpg" tabindex="0" role="button" aria-label="Foto 5">
+        <div class="photo-placeholder photo-placeholder--square">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="400" height="400" fill="var(--bg-surface)"/>
+            <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="var(--text-muted)">Foto 5</text>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" data-src="./assets/photo-6.jpg" tabindex="0" role="button" aria-label="Foto 6">
+        <div class="photo-placeholder photo-placeholder--square">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="400" height="400" fill="var(--bg-surface)"/>
+            <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="var(--text-muted)">Foto 6</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Lightbox" hidden>
+    <button class="lightbox__close" id="lightboxClose" aria-label="Tutup">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <img src="" alt="" class="lightbox__img" id="lightboxImg">
+  </div>
+
+
+  <!-- === AMPLOP DIGITAL === -->
+  <section class="section gift-section reveal-on-scroll" id="gift">
+    <div class="section-header">
+      <span class="section-label">Hadiah Digital</span>
+      <h2 class="section-title">Amplop Digital</h2>
+      <p class="section-desc">Doa dan dukungan Anda adalah hadiah terbaik bagi kami.</p>
+    </div>
+
+    <div class="gift-cards">
+      <!-- Bank account card -->
+      <div class="gift-card">
+        <div class="gift-card__logo" aria-hidden="true">
+          <i class="fas fa-building-columns"></i>
+        </div>
+        <div class="gift-card__info">
+          <p class="gift-card__bank">Bank [Nama Bank]</p>
+          <p class="gift-card__holder">a.n. [Nama Pemilik Rekening]</p>
+          <p class="gift-card__number" id="rekening1">0000 0000 0000</p>
+        </div>
+        <button class="gift-card__copy" data-target="rekening1" type="button">
+          <i class="far fa-copy" aria-hidden="true"></i> Salin
+        </button>
+      </div>
+
+      <!-- E-wallet card -->
+      <div class="gift-card">
+        <div class="gift-card__logo gift-card__logo--ewallet" aria-hidden="true">
+          <i class="fas fa-mobile-screen-button"></i>
+        </div>
+        <div class="gift-card__info">
+          <p class="gift-card__bank">[GoPay / OVO / Dana / QRIS]</p>
+          <p class="gift-card__holder">a.n. [Nama Pemilik]</p>
+          <p class="gift-card__number" id="ewallet1">0812-3456-7890</p>
+        </div>
+        <button class="gift-card__copy" data-target="ewallet1" type="button">
+          <i class="far fa-copy" aria-hidden="true"></i> Salin
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- === RSVP & BUKU UCAPAN === -->
+  <section class="section rsvp-section reveal-on-scroll" id="rsvp">
+    <div class="section-header">
+      <span class="section-label">Konfirmasi Kehadiran</span>
+      <h2 class="section-title">RSVP &amp; Ucapan</h2>
+    </div>
+
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <div class="form-group">
+        <label for="rsvpName" class="form-label">Nama Lengkap</label>
+        <input type="text" id="rsvpName" name="name" class="form-input"
+               placeholder="Masukkan nama Anda" required autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Kehadiran</label>
+        <div class="rsvp-choices">
+          <label class="rsvp-choice">
+            <input type="radio" name="attendance" value="Hadir" checked>
+            <span><i class="fas fa-circle-check" aria-hidden="true"></i> Hadir</span>
+          </label>
+          <label class="rsvp-choice">
+            <input type="radio" name="attendance" value="Tidak Hadir">
+            <span><i class="fas fa-circle-xmark" aria-hidden="true"></i> Tidak Hadir</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="rsvpWish" class="form-label">Ucapan &amp; Doa</label>
+        <textarea id="rsvpWish" name="wish" class="form-textarea"
+                  placeholder="Tuliskan doa dan ucapan terbaik Anda…" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="rsvp-submit">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i> Kirim Ucapan
+      </button>
+    </form>
+
+    <!-- Wish list -->
+    <div class="wish-list" id="wishList" aria-live="polite" aria-label="Daftar ucapan">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+
+<!-- === FOOTER === -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__tagline">Terima kasih atas doa dan kehadirannya ❤</p>
+    <div class="site-footer__divider" aria-hidden="true"></div>
+
+    <p class="site-footer__order-label">Order Now</p>
+    <div class="site-footer__socials">
+      <a href="https://wa.me/6285136040583?text=Halo%20Kak%2C%20saya%20mau%20buat%20undangan%20digital%20seperti%20ini"
+         class="site-footer__circle-btn" target="_blank" rel="noopener" aria-label="Order via WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/abdullah_elardasy"
+         class="site-footer__circle-btn" target="_blank" rel="noopener" aria-label="Instagram Inviteme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="site-footer__credit">
+      Digital Invitation by
+      <a href="https://inviteme.my.id/" target="_blank" rel="noopener">Inviteme</a>
+    </p>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     FLOATING AUDIO CONTROL
+     ============================================================ -->
+<button class="audio-btn" id="audioBtn" type="button" aria-label="Play / Pause Musik" aria-pressed="false">
+  <i class="fas fa-music" id="audioIcon" aria-hidden="true"></i>
+</button>
+
+<!-- Audio element — replace src with the actual music file -->
+<audio id="bgMusic" loop preload="none">
+  <source src="./assets/music.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- ============================================================
+     TOAST NOTIFICATION
+     ============================================================ -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1248 @@
+/* ============================================================
+   INVITEME — DUSTY ROSE FLORAL THEME  v1.0
+   Based on starter-template — only tokens & visual overrides changed.
+   Structure, IDs, and JS-hook classes are untouched.
+   ============================================================ */
+
+/* ============================================================
+   1. DUSTY ROSE DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Backgrounds */
+  --bg-outer:    #EDE6E0;
+  --bg-main:     #FDF8F5;
+  --bg-surface:  #FFFFFF;
+
+  /* Accent palette — dusty rose */
+  --accent:        #A85564;
+  --accent-light:  #C0687A;
+  --accent-soft:   #E6C2C7;
+  --accent-muted:  rgba(168, 85, 100, 0.08);
+  --natural-green: #5E6E58;
+
+  /* Text */
+  --text-primary:   #3D272A;
+  --text-secondary: #6B4A50;
+  --text-muted:     #826569;
+  --text-on-accent: #ffffff;
+
+  /* Borders & shadows */
+  --border-color: #EADCD9;
+  --shadow-sm:  0 2px 12px rgba(168,85,100,0.07);
+  --shadow-md:  0 6px 24px rgba(168,85,100,0.11);
+  --shadow-lg:  0 14px 44px rgba(168,85,100,0.14);
+
+  /* Typography */
+  --font-heading:    'Playfair Display', Georgia, serif;
+  --font-script:     'Playball', cursive;
+  --font-body:       'Montserrat', 'Inter', system-ui, sans-serif;
+
+  /* Spacing */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  1.75rem;
+  --space-lg:  3rem;
+  --space-xl:  5rem;
+
+  /* Radius — slightly rounder for a romantic feel */
+  --radius-sm:   12px;
+  --radius-md:   20px;
+  --radius-lg:   28px;
+  --radius-pill: 999px;
+  --radius-arch: 50% 50% 0 0 / 60% 60% 0 0;  /* archway top */
+
+  /* Transitions */
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:   0.18s;
+  --dur-normal: 0.3s;
+  --dur-slow:   0.5s;
+}
+
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: var(--bg-outer);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a   { color: inherit; text-decoration: none; }
+ul  { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+
+/* ============================================================
+   3. MAIN CONTAINER
+   ============================================================ */
+.main-content {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg-main);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+@media (min-width: 600px) {
+  .main-content { box-shadow: 0 0 60px rgba(0,0,0,0.10); }
+}
+
+
+/* ============================================================
+   4. SECTION COMMON
+   ============================================================ */
+.section {
+  padding: var(--space-lg) var(--space-sm);
+  position: relative; /* needed for floral corner positioning */
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  color: var(--text-primary);
+}
+
+.section-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  line-height: 1.6;
+}
+
+/* Rose petal divider under section header */
+.section-header::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  margin: 0.8rem auto 0;
+}
+
+
+/* ============================================================
+   5. PHOTO PLACEHOLDERS
+   ============================================================ */
+.photo-placeholder {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.photo-placeholder svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.photo-placeholder--hero     { aspect-ratio: 3 / 4; }
+.photo-placeholder--portrait  { aspect-ratio: 3 / 4; }
+.photo-placeholder--square    { aspect-ratio: 1 / 1; }
+.photo-placeholder--landscape { aspect-ratio: 16 / 9; }
+
+/* Arch frame for portrait photos */
+.photo-placeholder--portrait,
+.photo-placeholder--hero {
+  border-top-left-radius:  calc(var(--radius-md) * 4);
+  border-top-right-radius: calc(var(--radius-md) * 4);
+  border-bottom-left-radius:  var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  border: 1.5px solid var(--accent-soft);
+}
+
+.photo-placeholder--portrait img,
+.photo-placeholder--hero img {
+  border-top-left-radius:  calc(var(--radius-md) * 4);
+  border-top-right-radius: calc(var(--radius-md) * 4);
+  border-bottom-left-radius:  var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+
+/* ============================================================
+   6. SCROLL REVEAL
+   ============================================================ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity var(--dur-slow) var(--ease),
+              transform var(--dur-slow) var(--ease);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+}
+
+
+/* ============================================================
+   7. FLORAL DECORATIONS & ANIMATIONS
+   ============================================================ */
+
+/* Swaying leaf / flower animation */
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg);    }
+  25%       { transform: rotate(2.5deg); }
+  75%       { transform: rotate(-2deg);  }
+}
+
+.sway-leaf {
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Floral corner decorations */
+.floral-corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.floral-corner svg {
+  display: block;
+  animation: sway 5s ease-in-out infinite;
+}
+
+.floral-corner--tr {
+  top: 0;
+  right: 0;
+  width: 90px;
+  transform-origin: top right;
+}
+
+.floral-corner--bl {
+  bottom: 0;
+  left: 0;
+  width: 90px;
+  transform-origin: bottom left;
+}
+
+.floral-corner--tr svg { animation-delay: 0.5s; }
+.floral-corner--bl svg { animation-delay: 1.5s; }
+
+/* Full-bleed floral divider between sections */
+.floral-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.25rem var(--space-sm);
+  overflow: visible;
+}
+
+.floral-divider svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Cover gate floral ornament */
+.floral-ornament {
+  opacity: 1 !important;
+  margin-bottom: var(--space-sm);
+}
+
+.floral-tl {
+  display: block;
+  animation: sway 4.5s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+
+/* ============================================================
+   8. COVER GATE
+   ============================================================ */
+.cover-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  transition: opacity var(--dur-slow) var(--ease),
+              visibility var(--dur-slow) var(--ease);
+}
+
+.cover-gate.is-closing {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-gate__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  max-width: 400px;
+  width: 100%;
+  gap: var(--space-xs);
+}
+
+.cover-gate__label {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cover-gate__couple {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 7vw, 2.3rem);
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin: 0.5rem 0;
+}
+
+/* Use Playball for the "&" in Cover Gate couple name */
+.cover-gate__and {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 1.1em;
+  color: var(--accent);
+  opacity: 0.75;
+  margin: 0.1em 0;
+}
+
+.cover-gate__divider {
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  margin: 0.5rem auto;
+}
+
+.cover-gate__guest-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+}
+
+.cover-gate__guest-name {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin: 0.1rem 0 var(--space-sm);
+}
+
+.cover-gate__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: var(--text-on-accent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.3px;
+}
+
+.cover-gate__btn:hover,
+.cover-gate__btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+}
+
+.cover-gate__btn:active { transform: translateY(0); }
+
+.cover-gate__footer-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.6rem;
+  opacity: 0.6;
+}
+
+
+/* ============================================================
+   9. HERO SECTION
+   ============================================================ */
+.hero-section {
+  padding: 0;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.hero-photo { width: 100%; position: relative; }
+
+.hero-photo .photo-placeholder--hero {
+  border-radius: 0;
+  max-height: 72vh;
+  object-fit: cover;
+  border: none; /* full-bleed, arch applied only to inner cards */
+}
+
+.hero-text {
+  padding: var(--space-md) var(--space-sm) var(--space-lg);
+  text-align: center;
+  position: relative;
+}
+
+.hero-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
+}
+
+.hero-couple {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 8vw, 2.7rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+/* Playball script for "&" */
+.hero-and {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 0.75em;
+  color: var(--accent);
+  margin: 0.1em 0;
+}
+
+.hero-date {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  letter-spacing: 1.5px;
+  margin: 0.6rem 0;
+}
+
+.hero-divider {
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  margin: 1rem auto;
+}
+
+.hero-quote {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  font-style: italic;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.hero-quote em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0.75;
+  font-size: 0.78rem;
+}
+
+
+/* ============================================================
+   10. PROFILE SECTION — arch-frame cards
+   ============================================================ */
+.profile-section { background: var(--bg-main); }
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.profile-card {
+  background: var(--bg-surface);
+  /* Arch border on card itself */
+  border-top-left-radius:  calc(var(--radius-md) * 3);
+  border-top-right-radius: calc(var(--radius-md) * 3);
+  border-bottom-left-radius:  var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid var(--accent-soft);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-normal) var(--ease),
+              box-shadow var(--dur-normal) var(--ease);
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.profile-photo { width: 100%; }
+
+.profile-info {
+  padding: 0.75rem 0.6rem;
+  text-align: center;
+}
+
+.profile-name {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  color: var(--text-primary);
+}
+
+.profile-parent {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.profile-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.profile-ig:hover { opacity: 0.7; }
+
+
+/* ============================================================
+   11. LOVE STORY TIMELINE
+   ============================================================ */
+.timeline-section { background: var(--bg-surface); }
+
+.timeline {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 2.5rem;
+}
+
+/* Vertical stem with leaf texture */
+.timeline__stem {
+  position: absolute;
+  left: 1.1rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-soft), var(--natural-green), var(--accent-soft));
+  opacity: 0.45;
+  border-radius: 2px;
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.timeline__item:last-child { margin-bottom: 0; }
+
+/* Rose dot marker */
+.timeline__dot {
+  position: absolute;
+  left: -1.95rem;
+  top: 0.1rem;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.timeline__item:nth-child(2) .timeline__dot { animation-delay: 0.5s; }
+.timeline__item:nth-child(3) .timeline__dot { animation-delay: 1.0s; }
+.timeline__item:nth-child(4) .timeline__dot { animation-delay: 1.5s; }
+
+.timeline__card {
+  flex: 1;
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline__card--highlight {
+  border-color: var(--accent-soft);
+  background: linear-gradient(135deg, #FFF5F6, var(--bg-main));
+  box-shadow: var(--shadow-md);
+}
+
+.timeline__year {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+  opacity: 0.7;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.timeline__title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.timeline__desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* ============================================================
+   12. COUNTDOWN & EVENT CARDS
+   ============================================================ */
+.event-section { background: var(--bg-main); }
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: var(--space-md);
+  flex-wrap: nowrap;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 58px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent-soft);
+  /* Arch top */
+  border-top-left-radius:  28px;
+  border-top-right-radius: 28px;
+  border-bottom-left-radius:  var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  padding: 0.65rem 0.4rem 0.5rem;
+}
+
+.countdown-num {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.countdown-lbl {
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.countdown-sep {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--accent);
+  opacity: 0.35;
+  align-self: center;
+  padding-bottom: 0.6rem;
+}
+
+.event-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.event-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.event-card__icon {
+  font-size: 1.75rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  opacity: 0.7;
+}
+
+.event-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+
+.event-card__date,
+.event-card__time {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.event-card__venue {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.6rem;
+}
+
+.event-card__address {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.5;
+}
+
+.event-card__map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.3rem;
+  background: var(--accent-muted);
+  color: var(--accent);
+  border: 1px solid rgba(168,85,100,0.18);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+
+.event-card__map-btn:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+
+/* ============================================================
+   13. GALLERY
+   ============================================================ */
+.gallery-section { background: var(--bg-surface); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.gallery-item {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition: transform var(--dur-normal) var(--ease);
+}
+
+.gallery-item:hover,
+.gallery-item:focus-visible {
+  transform: scale(0.97);
+  outline: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: rgba(61,39,42,0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.lightbox__close:hover { background: rgba(255,255,255,0.28); }
+
+
+/* ============================================================
+   14. AMPLOP DIGITAL
+   ============================================================ */
+.gift-section { background: var(--bg-main); }
+
+.gift-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gift-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.gift-card__logo {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.gift-card__logo--ewallet {
+  background: rgba(94,110,88,0.1);
+  color: var(--natural-green);
+}
+
+.gift-card__info { flex: 1; min-width: 0; }
+
+.gift-card__bank {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.gift-card__holder {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin: 0.1rem 0;
+}
+
+.gift-card__number {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.gift-card__copy {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--accent-muted);
+  color: var(--accent);
+  border: 1px solid rgba(168,85,100,0.18);
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+
+.gift-card__copy:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+
+/* ============================================================
+   15. RSVP & BUKU UCAPAN
+   ============================================================ */
+.rsvp-section { background: var(--bg-surface); }
+
+.rsvp-form {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group { margin-bottom: 1rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.3px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  transition: border-color var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+  appearance: none;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(168,85,100,0.1);
+}
+
+.rsvp-choices { display: flex; gap: 0.75rem; }
+
+.rsvp-choice { flex: 1; cursor: pointer; }
+
+.rsvp-choice input { display: none; }
+
+.rsvp-choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: border-color var(--dur-fast) var(--ease),
+              background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+  text-align: center;
+  user-select: none;
+}
+
+.rsvp-choice input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+
+.rsvp-submit {
+  width: 100%;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: var(--text-on-accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+  letter-spacing: 0.2px;
+}
+
+.rsvp-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.rsvp-submit:active { transform: translateY(0); }
+
+.wish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wish-item {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow-sm);
+  animation: fadeSlideIn 0.4s var(--ease) both;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.wish-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.wish-item__name {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.wish-item__badge {
+  font-size: 0.63rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.wish-item__badge--hadir  { background: rgba(34,197,94,0.12); color: #15803d; }
+.wish-item__badge--tidak  { background: rgba(239,68,68,0.10); color: #b91c1c; }
+
+.wish-item__text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.wish-list__empty {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 1.5rem;
+  opacity: 0.65;
+}
+
+
+/* ============================================================
+   16. FOOTER — keep dark + circle buttons as specified
+   ============================================================ */
+.site-footer {
+  background: #2B1316;
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer__tagline {
+  font-size: 0.86rem;
+  color: rgba(255,232,224,0.72);
+  line-height: 1.6;
+}
+
+.site-footer__divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(230,194,199,0.3);
+}
+
+.site-footer__order-label {
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(230,194,199,0.7);
+  margin: 0.5rem 0 0.4rem;
+}
+
+.site-footer__socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 0.9rem;
+}
+
+/* Circle outline buttons — gold rose border, NOT green WhatsApp block */
+.site-footer__circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #E5C27A;
+  background: transparent;
+  color: #E5C27A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease),
+              background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+
+.site-footer__circle-btn:hover {
+  background: #E5C27A;
+  color: #2B1316;
+  transform: translateY(-2px);
+}
+
+.site-footer__credit {
+  font-size: 0.72rem;
+  color: rgba(230,194,199,0.5);
+  letter-spacing: 0.3px;
+}
+
+.site-footer__credit a {
+  color: #E6C2C7;
+  font-weight: 600;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.site-footer__credit a:hover { opacity: 0.7; }
+
+/* Hide the old green CTA button if it exists */
+.site-footer__cta { display: none; }
+
+
+/* ============================================================
+   17. FLOATING AUDIO BUTTON
+   ============================================================ */
+.audio-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md);
+  z-index: 500;
+  transition: transform var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+  animation: audioPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes audioPulse {
+  0%, 100% { box-shadow: var(--shadow-md); }
+  50%       { box-shadow: 0 0 0 10px rgba(168,85,100,0); }
+}
+
+.audio-btn:hover {
+  transform: scale(1.1);
+  animation: none;
+  box-shadow: var(--shadow-lg);
+}
+
+.audio-btn.is-playing {
+  background: var(--accent-soft);
+  color: var(--accent);
+  animation: none;
+}
+
+
+/* ============================================================
+   18. TOAST
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(61,39,42,0.92);
+  color: #fff;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-normal) var(--ease),
+              transform var(--dur-normal) var(--ease);
+  z-index: 9999;
+  white-space: nowrap;
+}
+
+.toast.is-active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
