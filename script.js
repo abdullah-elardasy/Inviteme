@@ -291,6 +291,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     });
+
+    document.querySelectorAll('[data-preview-coming]').forEach(button => {
+        button.addEventListener('click', function() {
+            showNotification('Segera Hadir: preview template ini sedang disiapkan. Hubungi kami via WhatsApp untuk informasi lebih lanjut.');
+        });
+    });
     
     // ========== WHATSAPP LINK ANALYTICS ==========
     const waLinks = document.querySelectorAll('a[href*="wa.me"]');
@@ -347,60 +353,15 @@ function throttle(func, limit) {
 
 // Show notification (custom toast)
 function showNotification(message) {
-    // Create notification element
     const notification = document.createElement('div');
-    notification.style.cssText = `
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        background: linear-gradient(135deg, #7f1130, #5c0d23);
-        color: white;
-        padding: 1.25rem 2rem;
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(127, 17, 48, 0.3);
-        z-index: 10000;
-        font-weight: 600;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        max-width: 400px;
-        animation: slideIn 0.3s ease;
-    `;
+    notification.className = 'toast-notification';
+    notification.setAttribute('role', 'status');
     notification.textContent = message;
-    
-    // Add animation
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        @keyframes slideOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(style);
-    
     document.body.appendChild(notification);
-    
-    // Remove after 4 seconds
+
     setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => {
-            document.body.removeChild(notification);
-            document.head.removeChild(style);
-        }, 300);
+        notification.classList.add('is-leaving');
+        setTimeout(() => notification.remove(), 250);
     }, 4000);
 }
 
@@ -515,50 +476,6 @@ if (backToTopBtn) {
     });
 }
 
-
-// ========== THEME MINI-SLIDERS (3 slides per card) ==========
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('[data-slider]').forEach(function (slider) {
-        const slides = slider.querySelectorAll('.tc-slide');
-        const dots   = slider.querySelectorAll('.tc-dot');
-        if (!slides.length) return;
-
-        let current = 0;
-        let timer;
-
-        function goTo(idx) {
-            slides[current].classList.remove('active');
-            dots[current] && dots[current].classList.remove('active');
-            current = (idx + slides.length) % slides.length;
-            slides[current].classList.add('active');
-            dots[current] && dots[current].classList.add('active');
-        }
-
-        function startAuto() {
-            clearInterval(timer);
-            timer = setInterval(function () { goTo(current + 1); }, 2800);
-        }
-
-        // Dot click
-        dots.forEach(function (dot) {
-            dot.addEventListener('click', function (e) {
-                e.stopPropagation();
-                goTo(parseInt(this.getAttribute('data-idx'), 10));
-                startAuto();
-            });
-        });
-
-        // Touch swipe
-        let tx = 0;
-        slider.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].screenX; }, { passive: true });
-        slider.addEventListener('touchend', function (e) {
-            const diff = tx - e.changedTouches[0].screenX;
-            if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
-        });
-
-        startAuto();
-    });
-});
 
 // ========== PORTFOLIO MODAL ==========
 document.addEventListener('DOMContentLoaded', function() {

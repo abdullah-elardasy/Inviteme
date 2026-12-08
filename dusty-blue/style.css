@@ -1080,3 +1080,39 @@ h1, h2, h3, h4 {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* Minimalist Circle CTA Footer */
+.site-footer__order-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #E8D5C4;
+  margin: 0.75rem 0 0.65rem;
+}
+
+.site-footer__socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.1rem;
+}
+
+.site-footer__circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #E5C27A;
+  background: transparent;
+  color: #E5C27A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.site-footer__circle-btn:hover {
+  background: #E5C27A;
+  color: #2B171A;
+  transform: translateY(-2px);
+}
